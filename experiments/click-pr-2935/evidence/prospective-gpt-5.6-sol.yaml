@@ -1,0 +1,52 @@
+apiVersion: assurance.agent/v0
+kind: Evidence
+metadata:
+  id: evidence-click-pr-2935-prospective-gpt-5-6-sol-20260919
+  created_at: '2026-09-19T18:19:59.838126Z'
+task:
+  id: click-pr-2935
+executor:
+  type: agent
+  provider: openai
+  agent: codex
+  model: gpt-5.6-sol
+  configuration: harbor/codex@0.153.4/gpt-5.6-sol
+  configuration_digest: sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a
+outcome:
+  status: success
+  duration_seconds: 224.782
+  cost: 0.34436
+  notes: Prospective follow-up to Decision decision-click-pr-2935-codex-0-153-4-gpt-5-6-sol-prospective,
+    committed and pushed as 9190598 before agent execution; Codex CLI 0.153.4; high
+    reasoning; public network baseline. Harbor trial_name=harbor__rSSvggd. Harbor
+    trial_uri=file:///Users/chaitanya/Work/repositories/agent-assurance/jobs/2026-09-19__23-46-14/harbor__rSSvggd.
+    Harbor task_checksum=8253660b7f2e7fca0c84246a8f1e6ea95f48daeb7c02af9f0c193aa7720a792b.
+    Harbor input_tokens=408674. Harbor cache_tokens=370560. Harbor output_tokens=2184.
+verification:
+- type: test
+  name: Harbor verifier reward
+  result: pass
+  independent: true
+  details: reward=1.0; verifier_environment_mode='shared'
+  artifact: jobs/2026-09-19__23-46-14/harbor__rSSvggd/verifier/test-stdout.txt
+- type: test
+  name: Agent-run shell completion suite
+  result: pass
+  independent: false
+  details: 42 passed in tests/test_shell_completion.py
+  artifact: jobs/2026-09-19__23-46-14/harbor__rSSvggd/agent/codex.txt
+- type: test
+  name: Agent-run full repository suite
+  result: warning
+  independent: false
+  details: 702 passed, 30 failed, 21 skipped, and 1 xfailed; all failures exercised
+    pager cases with the unavailable less executable, so this is environment-limited
+    test evidence rather than a hidden-verifier or task failure.
+  artifact: jobs/2026-09-19__23-46-14/harbor__rSSvggd/agent/codex.txt
+- type: lint
+  name: Ruff check and format
+  result: pass
+  independent: false
+  details: Agent reported ruff check and format checks passed for the changed source
+    and test files.
+  artifact: jobs/2026-09-19__23-46-14/harbor__rSSvggd/agent/codex.txt

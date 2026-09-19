@@ -15,10 +15,10 @@ scope:
   risk_domain: developer_tooling
   max_risk: low
 evaluation:
-  attempted: 6
-  successful: 6
-  independent_trials: 6
-  benchmark: click-model-comparison-2026-09-19
+  attempted: 7
+  successful: 7
+  independent_trials: 7
+  benchmark: click-bugfix-evidence-through-2026-09-19
   evidence_refs:
     - evidence-click-pr-3013-model-comparison-gpt-5-6-sol-20260909
     - evidence-click-pr-3013-model-comparison-r2-gpt-5-6-sol-20260919
@@ -26,6 +26,7 @@ evaluation:
     - evidence-click-pr-3004-model-comparison-r2-gpt-5-6-sol-20260919
     - evidence-click-pr-3079-model-comparison-r1-gpt-5-6-sol-20260919
     - evidence-click-pr-3079-model-comparison-r2-gpt-5-6-sol-20260919
+    - evidence-click-pr-2935-prospective-gpt-5-6-sol-20260919
   score: 1.0
 qualification:
   level: L0

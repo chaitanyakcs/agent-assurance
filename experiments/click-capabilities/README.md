@@ -43,6 +43,11 @@ The v0 Capability schema has no structured unique-task count, so the distinction
 between six trials and three unique tasks is documented in
 `docs/MODEL_COMPARISON.md` rather than prompting a schema change.
 
+The prospective #2935 trial subsequently passed, bringing this configuration
+to seven successful trials across four unique bugfix tasks. It remains L0 with
+low confidence: one additional same-repository success does not satisfy the
+project's standard for autonomous implementation.
+
 One #3004 attempt aborted during agent setup because npm did not install the
 platform-specific Codex binary. Agent execution and verification never started,
 so the separate aborted Evidence record is classified as infrastructure and is
