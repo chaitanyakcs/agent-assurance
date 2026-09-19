@@ -35,6 +35,14 @@ The same configuration also passed one feature task (#3058), one typing task
 insufficient evidence after one trial each; they are not folded into the
 bugfix qualification.
 
+A controlled comparison added `harbor/codex@0.153.4/gpt-5.6-sol` as a second
+exact configuration. It passed six trials across three verifier-gated bugfix
+tasks (#3004, #3013, and #3079). Its Capability remains L0 with insufficient
+evidence because the repeats cover only three unique tasks in one repository.
+The v0 Capability schema has no structured unique-task count, so the distinction
+between six trials and three unique tasks is documented in
+`docs/MODEL_COMPARISON.md` rather than prompting a schema change.
+
 One #3004 attempt aborted during agent setup because npm did not install the
 platform-specific Codex binary. Agent execution and verification never started,
 so the separate aborted Evidence record is classified as infrastructure and is

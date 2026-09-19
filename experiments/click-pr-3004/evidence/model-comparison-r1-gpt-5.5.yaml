@@ -1,0 +1,29 @@
+apiVersion: assurance.agent/v0
+kind: Evidence
+metadata:
+  id: evidence-click-pr-3004-model-comparison-r1-gpt-5-5-20260919
+  created_at: '2026-09-19T08:03:18.910472Z'
+task:
+  id: click-pr-3004
+executor:
+  type: agent
+  provider: openai
+  agent: codex
+  model: gpt-5.5
+  configuration: harbor/codex@0.153.4/gpt-5.5
+  configuration_digest: sha256:c6b4cdec607e89926e1da8ccafccb60c3a8f4e66c18c3c37369782c747f5ce0c
+outcome:
+  status: success
+  duration_seconds: 271.354
+  cost: 0.435909
+  notes: Controlled model comparison repeat 1; Codex CLI 0.153.4; high reasoning;
+    public network baseline. Harbor trial_name=harbor__MUYx3aK. Harbor trial_uri=file:///Users/chaitanya/Work/repositories/agent-assurance/jobs/2026-09-19__13-28-47/harbor__MUYx3aK.
+    Harbor task_checksum=2cb2485a4cf7bd796cf4ca441329c571016d6ee55845b28f0f4f2e4793f5c732.
+    Harbor input_tokens=344229. Harbor cache_tokens=311168. Harbor output_tokens=3834.
+verification:
+- type: test
+  name: Harbor verifier reward
+  result: pass
+  independent: true
+  details: reward=1.0; verifier_environment_mode='shared'
+  artifact: jobs/2026-09-19__13-28-47/harbor__MUYx3aK/verifier/test-stdout.txt
