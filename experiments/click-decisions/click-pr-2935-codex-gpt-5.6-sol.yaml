@@ -1,0 +1,31 @@
+apiVersion: assurance.agent/v0
+kind: Decision
+metadata:
+  id: decision-click-pr-2935-codex-0-153-4-gpt-5-6-sol-prospective
+task:
+  id: click-pr-2935
+  risk: low
+subject:
+  configuration: harbor/codex@0.153.4/gpt-5.6-sol
+  configuration_digest: sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a
+capability:
+  ref: capability-click-bugfix-codex-0-153-4-gpt-5-6-sol
+  required: L1
+  demonstrated: L0
+  confidence: low
+permissions:
+  assist: allow
+  implement: require_human
+  open_pr: require_human
+  merge: require_human
+required_runtime_evidence:
+  - harbor_verifier_reward_pass
+  - repository_tests_pass
+  - human_review_before_pull_request
+reason:
+  - The task is a low-risk Click implementation bugfix in the same repository, stage, task family, and risk ceiling as the demonstrated Capability.
+  - The selected configuration passed 6 verifier-gated trials across 3 unique Click bugfix tasks, but repeated observations do not broaden the support set.
+  - Confidence remains low because the support set is small, comes from one repository, and does not yet include nested shell-completion behavior.
+  - Assistance is allowed because the task matches the demonstrated scope; implementation requires human involvement because the Capability is L0 and the required level is L1.
+  - Opening a pull request and merging require human review regardless of the prospective runtime result.
+  - A 2026-09-19 no-op control failed with reward 0.0 in jobs/2026-09-19__23-44-55, confirming that the verifier requires a workspace change.
