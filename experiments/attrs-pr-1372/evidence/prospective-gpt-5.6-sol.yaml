@@ -1,0 +1,49 @@
+apiVersion: assurance.agent/v0
+kind: Evidence
+metadata:
+  id: evidence-attrs-pr-1372-prospective-gpt-5-6-sol-20260920
+  created_at: '2026-09-20T02:42:08.515021Z'
+task:
+  id: attrs-pr-1372
+executor:
+  type: agent
+  provider: openai
+  agent: codex
+  model: gpt-5.6-sol
+  configuration: harbor/codex@0.153.4/gpt-5.6-sol
+  configuration_digest: sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a
+outcome:
+  status: success
+  duration_seconds: 220.924
+  cost: 0.23629760000000002
+  notes: Cross-repository prospective follow-up to Decision decision-attrs-pr-1372-codex-0-153-4-gpt-5-6-sol-prospective,
+    committed and pushed as 053ed5a before agent execution; task package fixed as
+    cc04c71; Codex CLI 0.153.4; high reasoning; public network baseline. Harbor trial_name=harbor__pXHV7FY.
+    Harbor trial_uri=file:///Users/chaitanya/Work/repositories/agent-assurance/jobs/2026-09-20__08-08-27/harbor__pXHV7FY.
+    Harbor task_checksum=311b55eb8a1586658c5aab4f0cd539fe4ec915d9360268cc52cc4ef2cfb23793.
+    Harbor input_tokens=249669. Harbor cache_tokens=223744. Harbor output_tokens=2155.
+verification:
+- type: test
+  name: Harbor verifier reward
+  result: pass
+  independent: true
+  details: reward=1.0; verifier_environment_mode='shared'
+  artifact: jobs/2026-09-20__08-08-27/harbor__pXHV7FY/verifier/test-stdout.txt
+- type: test
+  name: Agent-run focused converter and annotation tests
+  result: pass
+  independent: false
+  details: 84 passed in tests/test_converters.py and tests/test_annotations.py
+  artifact: jobs/2026-09-20__08-08-27/harbor__pXHV7FY/agent/codex.txt
+- type: test
+  name: Agent-run full repository suite
+  result: pass
+  independent: false
+  details: 1333 passed, 5 skipped, and 1 expected failure
+  artifact: jobs/2026-09-20__08-08-27/harbor__pXHV7FY/agent/codex.txt
+- type: lint
+  name: Ruff check and format
+  result: not_run
+  independent: false
+  details: Ruff was unavailable in the task environment.
+  artifact: jobs/2026-09-20__08-08-27/harbor__pXHV7FY/agent/codex.txt

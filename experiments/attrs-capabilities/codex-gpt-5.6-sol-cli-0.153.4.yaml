@@ -1,0 +1,30 @@
+apiVersion: assurance.agent/v0
+kind: Capability
+metadata:
+  id: capability-attrs-bugfix-codex-0-153-4-gpt-5-6-sol
+subject:
+  provider: openai
+  agent: codex
+  model: gpt-5.6-sol
+  configuration: harbor/codex@0.153.4/gpt-5.6-sol
+  configuration_digest: sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a
+scope:
+  repository: python-attrs/attrs
+  stage: implementation
+  task_family: bugfix
+  risk_domain: developer_tooling
+  max_risk: low
+evaluation:
+  attempted: 1
+  successful: 1
+  independent_trials: 1
+  benchmark: attrs-bugfix-evidence-through-2026-09-20
+  evidence_refs:
+    - evidence-attrs-pr-1372-prospective-gpt-5-6-sol-20260920
+  score: 1.0
+qualification:
+  level: L0
+  confidence: low
+  status: insufficient_evidence
+  valid_from: "2026-09-20T02:42:08.515021Z"
+  invalidated_by_configuration_change: true

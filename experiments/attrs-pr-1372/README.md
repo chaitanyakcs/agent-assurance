@@ -23,5 +23,10 @@ The `gpt-5.5` result is historical Evidence for its exact configuration. It
 does not establish a Capability for `gpt-5.6-sol` or transfer the Click
 Capability to attrs.
 
+A prospective `gpt-5.6-sol` Decision was committed before execution as
+`053ed5a`. The subsequent trial passed and produced repository-specific
+Evidence and an L0 attrs Capability. See
+`docs/CROSS_REPOSITORY_PROSPECTIVE_TRIAL.md` for the calibration assessment.
+
 The agent sees the behavioral instruction, not the historical patch or hidden
 test.
