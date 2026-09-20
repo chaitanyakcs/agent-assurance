@@ -1,0 +1,21 @@
+apiVersion: assurance.agent/v0
+kind: Task
+metadata:
+  id: attrs-pr-1372
+  title: Preserve context through optional Converter wrappers
+classification:
+  stage: implementation
+  family: bugfix
+  complexity: low
+  risk_domain: developer_tooling
+  risk: low
+  blast_radius: component
+source:
+  repository: python-attrs/attrs
+  revision: ee0f19b696c60064c58cdc08b3265aef56d49ff8
+  issue: https://github.com/python-attrs/attrs/issues/1348
+  historical_outcome: e21793e90a25c7ea47a9c0369150067cc8322de0
+requirements:
+  - optional() must accept a Converter that requires instance and field context.
+  - None must remain unchanged.
+  - Existing callable converter behavior must remain unchanged.

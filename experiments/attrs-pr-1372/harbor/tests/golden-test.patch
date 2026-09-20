@@ -1,0 +1,21 @@
+diff --git a/tests/test_assurance_optional_converter.py b/tests/test_assurance_optional_converter.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_assurance_optional_converter.py
+@@ -0,0 +1,16 @@
++import attr
++
++from attr import Converter, attrib
++from attr.converters import optional, pipe, to_bool
++
++
++def test_optional_preserves_converter_context():
++    @attr.s
++    class Example:
++        value = attrib(
++            converter=optional(pipe(str, Converter(to_bool), bool)),
++            default=None,
++        )
++
++    assert Example().value is None
++    assert Example("True").value is True

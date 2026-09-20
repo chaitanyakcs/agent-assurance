@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "agent-assurance/attrs-pr-1372"
+version = "0.1.0"
+description = "Preserve context through optional Converter wrappers"
+keywords = ["python", "attrs", "converter", "pytest", "historical-replay"]
+
+[metadata]
+agent_assurance_task_id = "attrs-pr-1372"
+repository = "python-attrs/attrs"
+pre_change_commit = "ee0f19b696c60064c58cdc08b3265aef56d49ff8"
+historical_outcome = "e21793e90a25c7ea47a9c0369150067cc8322de0"
+difficulty = "easy"
+category = "bugfix"
+
+[agent]
+timeout_sec = 600.0
+
+[verifier]
+timeout_sec = 120.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
