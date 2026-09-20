@@ -1,0 +1,30 @@
+apiVersion: assurance.agent/v0
+kind: Decision
+metadata:
+  id: decision-attrs-pr-1372-codex-0-153-4-gpt-5-6-sol-prospective
+task:
+  id: attrs-pr-1372
+  risk: low
+subject:
+  configuration: harbor/codex@0.153.4/gpt-5.6-sol
+  configuration_digest: sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a
+capability:
+  required: L1
+  demonstrated: L0
+  confidence: low
+permissions:
+  assist: require_human
+  implement: require_human
+  open_pr: require_human
+  merge: require_human
+required_runtime_evidence:
+  - harbor_verifier_reward_pass
+  - repository_tests_pass
+  - human_review_before_pull_request
+reason:
+  - No Capability record matches this exact configuration in the python-attrs/attrs repository.
+  - The existing gpt-5.6-sol Capability is scoped to low-risk Click bugfixes and must not transfer across repository, codebase, or verifier boundaries.
+  - The historical attrs success belongs to the distinct gpt-5.5 configuration and does not establish capability for this subject.
+  - The task package is verifier-gated, but package validity establishes the evaluation contract rather than agent capability.
+  - Human involvement is required for every action because the exact configuration has no repository-specific support set.
+  - The package was fixed in commit cc04c71 before this Decision, and its 2026-09-20 no-op control failed with reward 0.0 in jobs/2026-09-20__08-05-43.
