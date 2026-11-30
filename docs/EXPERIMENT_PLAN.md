@@ -240,3 +240,9 @@ As of 2026-09-08:
 - A #2940 verifier-packaging abort and a #2630 agent-setup timeout are recorded
   separately as infrastructure Evidence and excluded from Capability counts;
   both corrected retries passed.
+
+## Differential verification and runner evaluation
+
+Use the [differential verification experiment](DIFFERENTIAL_VERIFICATION.md)
+to check verifier sensitivity before adding a migration task, and compare
+Hurdle with Harbor on the same pinned fixtures before expanding the suite.
