@@ -10,3 +10,5 @@
 8. **Portable records.** Evidence and capability records should be usable by tools other than the tool that generated them.
 9. **Qualification can expire.** Material changes to model, harness, tools, instructions, or environment may require re-evaluation.
 10. **Observe before enforce.** Early adoption should produce advice before blocking engineering workflows.
+
+11. **Optional harness complexity must earn its place.** Establish native-agent baselines; test marginal contributions and re-evaluate when models or harnesses change. Prefer the simplest configuration that satisfies capability, reliability, security and governance thresholds. Never remove mandatory controls or independent acceptance evidence. See [Harness Evolution Protocol](HARNESS_EVOLUTION.md).
