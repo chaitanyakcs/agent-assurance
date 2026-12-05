@@ -166,3 +166,15 @@ best interoperability boundary for this experiment.
 
 Do not adopt another project's ranking, capability, or policy model. Do not
 build an executor, sandbox, benchmark miner, or leaderboard.
+
+---
+
+## D-012 — Evaluate optional harness complexity across model generations
+
+**Status:** Accepted as experiment direction; retirement thresholds remain provisional.
+
+Use native-agent controls, controlled interventions and ablation to measure the marginal value of optional harness components. Prefer the simplest configuration satisfying predeclared requirements. Preserve mandatory governance and independent acceptance oracles, keep tuning separate from qualification, and requalify material configuration changes.
+
+**Why:** Model capability and economics change; a once-beneficial workflow may become redundant or harmful. The Bitter Lesson motivates a falsifiable experiment, not an assumption that all harnesses will disappear.
+
+**Consequence:** Implement only thin comparison/evidence tooling around Harbor; retain four assurance primitives and advisory-only decisions. See [Harness Evolution Protocol](HARNESS_EVOLUTION.md).
