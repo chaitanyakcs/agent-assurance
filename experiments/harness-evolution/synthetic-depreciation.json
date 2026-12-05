@@ -1,0 +1,8 @@
+{
+  "source": "synthetic",
+  "unit": "success-rate fraction",
+  "baseline": [0.60, 0.70, 0.80, 0.90],
+  "with_optional_harness": [0.78, 0.78, 0.78, 0.85],
+  "expected_harness_uplift": [0.18, 0.08, -0.02, -0.05],
+  "expected_depreciation": [-0.10, -0.10, -0.03]
+}
