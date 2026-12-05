@@ -7,9 +7,11 @@ import typer
 import yaml
 from jsonschema import Draft202012Validator
 
+from .experiment_cli import app as experiment_app
 from .harbor import evidence_from_harbor_trial
 
 app = typer.Typer(no_args_is_help=True, help="Agent Assurance reference CLI")
+app.add_typer(experiment_app, name="experiment")
 
 SCHEMA_NAMES = {"task", "evidence", "capability", "decision"}
 

@@ -1,6 +1,6 @@
 # Harness Evolution Protocol
 
-Status: accepted design direction; experimental implementation pending. 2026-12-05.
+Status: accepted design direction. The [offline pilot](../experiments/harness-evolution/README.md) provides the planned matrix and reproduction commands.
 
 ## Motivation
 

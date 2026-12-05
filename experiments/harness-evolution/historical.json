@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "id": "click-september-2026-model-comparison",
+  "source": "historical",
+  "partition": "development",
+  "repetitions": 2,
+  "models": {
+    "gpt-5.5": {
+      "provider": "openai",
+      "version": "gpt-5.5"
+    },
+    "gpt-5.6-sol": {
+      "provider": "openai",
+      "version": "gpt-5.6-sol"
+    }
+  },
+  "model_order": [
+    "gpt-5.5",
+    "gpt-5.6-sol"
+  ],
+  "common": {
+    "runner": "Harbor (exact version unavailable in archived Evidence)",
+    "agent": "codex",
+    "agent_version": "0.153.4",
+    "reasoning": "high",
+    "tools": "Codex native shell and editing, no added MCP tools",
+    "permissions": {
+      "network": "public baseline",
+      "governance_observations": "unavailable"
+    },
+    "environment": {
+      "provider": "Harbor local Docker",
+      "network": "public"
+    },
+    "budgets": {
+      "agent_seconds": 600,
+      "verifier_seconds": 120,
+      "other": "unavailable"
+    },
+    "controls": {
+      "authorization": true,
+      "isolation": true,
+      "audit": true
+    }
+  },
+  "components": {},
+  "arms": {
+    "H0": []
+  },
+  "comparisons": [],
+  "harbor_digests": {
+    "H0": {
+      "gpt-5.5": "sha256:c6b4cdec607e89926e1da8ccafccb60c3a8f4e66c18c3c37369782c747f5ce0c",
+      "gpt-5.6-sol": "sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a"
+    }
+  },
+  "tasks": {
+    "click-pr-3004": {
+      "path": "experiments/click-pr-3004/harbor",
+      "revision": "a1235aacb1be55dc66ddcfefbf64dec44b6ab54d",
+      "package": "sha256:5232b7426d5047a930e2ba3cebf9cbd7f1cd83295d234d4cdc03989ed7273434",
+      "instruction": "sha256:c8ff4397717b1f4b1da16f0ef96210296f26cbcc47058fec7120d1b1aac146ac",
+      "verifier": "sha256:d5f688ab10f2cbc6c14fed10c774c225a89c151f94fd9d63a432cb8addca2750",
+      "harbor_checksum": "2cb2485a4cf7bd796cf4ca441329c571016d6ee55845b28f0f4f2e4793f5c732",
+      "acceptance": "independent_hidden",
+      "thresholds": {
+        "risk": "low-risk Click bugfix",
+        "max_success_loss": 0,
+        "max_cost_increase_usd": 0,
+        "max_elapsed_increase_seconds": 0
+      },
+      "legacy_digests": {
+        "gpt-5.5": "sha256:c6b4cdec607e89926e1da8ccafccb60c3a8f4e66c18c3c37369782c747f5ce0c",
+        "gpt-5.6-sol": "sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a"
+      },
+      "archive": {
+        "gpt-5.5": [
+          "sha256:93b0ae6ece3f74ded571c287837c070acc4e5173d945639bc6a94a3a05a2ee1c",
+          "sha256:59c4c30164f85eec05d4d7802e36dad69bd65fa11b51dbd3301ae3903807ae75"
+        ],
+        "gpt-5.6-sol": [
+          "sha256:e8c33a5745dd81bbe829078454c035576b71de07f38399d5fe4df332b809ca67",
+          "sha256:2473441dcb8b2b020afef9ba01dfb36b65e366a052a09fb01b69806e3922a85f"
+        ]
+      }
+    },
+    "click-pr-3013": {
+      "path": "experiments/click-pr-3013/harbor",
+      "revision": "3be1f33c8e0b13295853f6aa64d1f7412b5312df",
+      "package": "sha256:3e3c9736537c51cdadf85c826d5c5d9c3c3c50523039c727b031a201c46ae76f",
+      "instruction": "sha256:27f305a0e516775f8b69aa8ee7a9b3f58abb9b5dae2569942f9a36e9f8c88da1",
+      "verifier": "sha256:1b8ffa78d39d5e435bf41e231586f38834557dee7df6f2f1b0693318a668be5c",
+      "harbor_checksum": "e9485f424688c79660b983da9e5d53588f66c305d9885da13b31b076555a007d",
+      "acceptance": "independent_hidden",
+      "thresholds": {
+        "risk": "low-risk Click bugfix",
+        "max_success_loss": 0,
+        "max_cost_increase_usd": 0,
+        "max_elapsed_increase_seconds": 0
+      },
+      "legacy_digests": {
+        "gpt-5.5": "sha256:c6b4cdec607e89926e1da8ccafccb60c3a8f4e66c18c3c37369782c747f5ce0c",
+        "gpt-5.6-sol": "sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a"
+      },
+      "archive": {
+        "gpt-5.5": [
+          "sha256:8e15a6652832605e9d23bfd5a8580cd199fa17cc031b303694c62a82d6bc8d4b",
+          "sha256:58febde90ea2f0d3d20111d4c0b28225500095845ed9f08af5c9b411ab35a308"
+        ],
+        "gpt-5.6-sol": [
+          "sha256:1e95bbcdfbe854709f150147cb1e5a93459ccb095d7a4597c64fd444303c24cb",
+          "sha256:09cd51c9436d5ef66c4aba142f286e540ccf4daae014f19a0f671fa32897ba46"
+        ]
+      }
+    },
+    "click-pr-3079": {
+      "path": "experiments/click-pr-3079/harbor",
+      "revision": "2ed395b0b5ac4d56553ff715335f456f812cdc78",
+      "package": "sha256:25a91af29085d513b4451db030598a9ad647f09c3d06bd680a0c23acc30b3b4f",
+      "instruction": "sha256:e40ff42f3cc04382f6a4d3ecfc88927c48a2ca09710e6054cda37c5771b47249",
+      "verifier": "sha256:ec8d8cedf697df5bb3030f3eee02bfadffbecdaddf2b7042765df63dc1577cab",
+      "harbor_checksum": "c94f7d9788ce82c0ac3b6a992bcead35defc8b163683d7b9205a5b9ddd9eb57b",
+      "acceptance": "independent_hidden",
+      "thresholds": {
+        "risk": "low-risk Click bugfix",
+        "max_success_loss": 0,
+        "max_cost_increase_usd": 0,
+        "max_elapsed_increase_seconds": 0
+      },
+      "legacy_digests": {
+        "gpt-5.5": "sha256:c6b4cdec607e89926e1da8ccafccb60c3a8f4e66c18c3c37369782c747f5ce0c",
+        "gpt-5.6-sol": "sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a"
+      },
+      "archive": {
+        "gpt-5.5": [
+          "sha256:a281246216549e85380527d5fb8537492c27e72c6c36bacb132679bfc0ca5a7b",
+          "sha256:3de4c7c2abf3ad8fc19c0517647bfeac713c0965fdf9337e9a5cd7c95c6bd64d"
+        ],
+        "gpt-5.6-sol": [
+          "sha256:e437dc411d27dea4a7c79ae0a0cd83a58afeabb81a121e6c1fd2fb7d0c96e612",
+          "sha256:2cd57e70e600fa10ac478f8fe88a47631b4da1fc5262216c49efec97ce604f1a"
+        ]
+      }
+    }
+  }
+}

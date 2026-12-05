@@ -1,0 +1,182 @@
+[
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:50574ea7ba47b6c196c4710d584ee795cd0c48282e79a29f35fe8086d177d9ed",
+    "verifier": "sha256:d5f688ab10f2cbc6c14fed10c774c225a89c151f94fd9d63a432cb8addca2750",
+    "task": "click-pr-3004",
+    "trial": "sha256:3c42dec7176c49f823cf028fc721db82fc73fac6e6c667cd79037a3e1ea28e71",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3004-model-comparison-r1-gpt-5-5-20260919",
+    "external_trial": "harbor__MUYx3aK",
+    "artifact": {
+      "path": "experiments/click-pr-3004/evidence/model-comparison-r1-gpt-5.5.yaml",
+      "sha256": "sha256:93b0ae6ece3f74ded571c287837c070acc4e5173d945639bc6a94a3a05a2ee1c"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:d93ecac78c4191d0925e830009c9077f4cdd6e6a8564992be8e02a8a95fe449a",
+    "verifier": "sha256:d5f688ab10f2cbc6c14fed10c774c225a89c151f94fd9d63a432cb8addca2750",
+    "task": "click-pr-3004",
+    "trial": "sha256:2cc3be057095109344ca9a08e6b71ac18d1ea5f27d0960bbb3a53a669a6439d9",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3004-model-comparison-r1-gpt-5-6-sol-20260919",
+    "external_trial": "harbor__pPGKrdC",
+    "artifact": {
+      "path": "experiments/click-pr-3004/evidence/model-comparison-r1-gpt-5.6-sol.yaml",
+      "sha256": "sha256:e8c33a5745dd81bbe829078454c035576b71de07f38399d5fe4df332b809ca67"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:3c23a4cf11e520bf64e679da0d34d1cc449f4ec6fe55dd915f483f473b02bc58",
+    "verifier": "sha256:1b8ffa78d39d5e435bf41e231586f38834557dee7df6f2f1b0693318a668be5c",
+    "task": "click-pr-3013",
+    "trial": "sha256:6b8fc68afa6a2185108d6a6db0c8b256f6e7d37c0d176378f0457d9506cc131e",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3013-model-comparison-gpt-5-6-sol-20260909",
+    "external_trial": "harbor__NrRGsp6",
+    "artifact": {
+      "path": "experiments/click-pr-3013/evidence/model-comparison-gpt-5.6-sol.yaml",
+      "sha256": "sha256:1e95bbcdfbe854709f150147cb1e5a93459ccb095d7a4597c64fd444303c24cb"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:fec6166424a4922d08aa62b6b320fe725edb5d9ea93b929f8bb960947d828622",
+    "verifier": "sha256:1b8ffa78d39d5e435bf41e231586f38834557dee7df6f2f1b0693318a668be5c",
+    "task": "click-pr-3013",
+    "trial": "sha256:b6bb2c046931e17faaea3a8d0d69f73bef9a0ea974c55f837f007740c3cda3b2",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3013-model-comparison-gpt-5-5-20260909",
+    "external_trial": "harbor__Lir4J4c",
+    "artifact": {
+      "path": "experiments/click-pr-3013/evidence/model-comparison-gpt-5.5.yaml",
+      "sha256": "sha256:8e15a6652832605e9d23bfd5a8580cd199fa17cc031b303694c62a82d6bc8d4b"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:adbb5f122e0370c3a74faa7b5180d6f102e8ee51b5424493a0d14d251e3707cc",
+    "verifier": "sha256:ec8d8cedf697df5bb3030f3eee02bfadffbecdaddf2b7042765df63dc1577cab",
+    "task": "click-pr-3079",
+    "trial": "sha256:ad15572ec9e7907fa617344b82e84a454031f3bff4610e8fbb262e274b77354d",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3079-model-comparison-r1-gpt-5-5-20260919",
+    "external_trial": "harbor__QxnnX3Y",
+    "artifact": {
+      "path": "experiments/click-pr-3079/evidence/model-comparison-r1-gpt-5.5.yaml",
+      "sha256": "sha256:a281246216549e85380527d5fb8537492c27e72c6c36bacb132679bfc0ca5a7b"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:a7be73e02d6c05c9c35fa7bc34afc29ce86e125b2cde50bfd57044fc006d888f",
+    "verifier": "sha256:ec8d8cedf697df5bb3030f3eee02bfadffbecdaddf2b7042765df63dc1577cab",
+    "task": "click-pr-3079",
+    "trial": "sha256:a7983faf3c9e2d2482846a197996fdc63dd714b46c8fb882b67cbf135619a742",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3079-model-comparison-r1-gpt-5-6-sol-20260919",
+    "external_trial": "harbor__RJqbenj",
+    "artifact": {
+      "path": "experiments/click-pr-3079/evidence/model-comparison-r1-gpt-5.6-sol.yaml",
+      "sha256": "sha256:e437dc411d27dea4a7c79ae0a0cd83a58afeabb81a121e6c1fd2fb7d0c96e612"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:d93ecac78c4191d0925e830009c9077f4cdd6e6a8564992be8e02a8a95fe449a",
+    "verifier": "sha256:d5f688ab10f2cbc6c14fed10c774c225a89c151f94fd9d63a432cb8addca2750",
+    "task": "click-pr-3004",
+    "trial": "sha256:56d79239aab55aa60966ff1c7c4bb738cf0acc6d4fee46e07b95577edb1d6f06",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3004-model-comparison-r2-gpt-5-6-sol-20260919",
+    "external_trial": "harbor__2v9syms",
+    "artifact": {
+      "path": "experiments/click-pr-3004/evidence/model-comparison-r2-gpt-5.6-sol.yaml",
+      "sha256": "sha256:2473441dcb8b2b020afef9ba01dfb36b65e366a052a09fb01b69806e3922a85f"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:50574ea7ba47b6c196c4710d584ee795cd0c48282e79a29f35fe8086d177d9ed",
+    "verifier": "sha256:d5f688ab10f2cbc6c14fed10c774c225a89c151f94fd9d63a432cb8addca2750",
+    "task": "click-pr-3004",
+    "trial": "sha256:4497109029fe317252165a372ba0731394d78adda283b9ad5ea26b38d09090a6",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3004-model-comparison-r2-gpt-5-5-20260919",
+    "external_trial": "harbor__G6RmbwJ",
+    "artifact": {
+      "path": "experiments/click-pr-3004/evidence/model-comparison-r2-gpt-5.5.yaml",
+      "sha256": "sha256:59c4c30164f85eec05d4d7802e36dad69bd65fa11b51dbd3301ae3903807ae75"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:fec6166424a4922d08aa62b6b320fe725edb5d9ea93b929f8bb960947d828622",
+    "verifier": "sha256:1b8ffa78d39d5e435bf41e231586f38834557dee7df6f2f1b0693318a668be5c",
+    "task": "click-pr-3013",
+    "trial": "sha256:4af81d426f6471a4e8563387d4b5064e855b76a1005a391c27ccaf5d95f7041c",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3013-model-comparison-r2-gpt-5-5-20260919",
+    "external_trial": "harbor__cowG7EB",
+    "artifact": {
+      "path": "experiments/click-pr-3013/evidence/model-comparison-r2-gpt-5.5.yaml",
+      "sha256": "sha256:58febde90ea2f0d3d20111d4c0b28225500095845ed9f08af5c9b411ab35a308"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:3c23a4cf11e520bf64e679da0d34d1cc449f4ec6fe55dd915f483f473b02bc58",
+    "verifier": "sha256:1b8ffa78d39d5e435bf41e231586f38834557dee7df6f2f1b0693318a668be5c",
+    "task": "click-pr-3013",
+    "trial": "sha256:194d5d403a129dd10e2f4e9c463413ad6f0a711348e3d7b935eeb09571edfeb5",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3013-model-comparison-r2-gpt-5-6-sol-20260919",
+    "external_trial": "harbor__uVxhTZq",
+    "artifact": {
+      "path": "experiments/click-pr-3013/evidence/model-comparison-r2-gpt-5.6-sol.yaml",
+      "sha256": "sha256:09cd51c9436d5ef66c4aba142f286e540ccf4daae014f19a0f671fa32897ba46"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:a7be73e02d6c05c9c35fa7bc34afc29ce86e125b2cde50bfd57044fc006d888f",
+    "verifier": "sha256:ec8d8cedf697df5bb3030f3eee02bfadffbecdaddf2b7042765df63dc1577cab",
+    "task": "click-pr-3079",
+    "trial": "sha256:c7110c4f86166a3b47133f1400b2c38cbb24f7b956d529d215e21045c98b02e3",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3079-model-comparison-r2-gpt-5-6-sol-20260919",
+    "external_trial": "harbor__ziA8jTm",
+    "artifact": {
+      "path": "experiments/click-pr-3079/evidence/model-comparison-r2-gpt-5.6-sol.yaml",
+      "sha256": "sha256:2cd57e70e600fa10ac478f8fe88a47631b4da1fc5262216c49efec97ce604f1a"
+    }
+  },
+  {
+    "manifest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+    "partition": "development",
+    "configuration": "sha256:adbb5f122e0370c3a74faa7b5180d6f102e8ee51b5424493a0d14d251e3707cc",
+    "verifier": "sha256:ec8d8cedf697df5bb3030f3eee02bfadffbecdaddf2b7042765df63dc1577cab",
+    "task": "click-pr-3079",
+    "trial": "sha256:268efba0d0185eb612c10f05ecf45da42cf30a9f07968c1e8ec7c925b157b7bb",
+    "attempt": 1,
+    "evidence_id": "evidence-click-pr-3079-model-comparison-r2-gpt-5-5-20260919",
+    "external_trial": "harbor__uXJ3Gd3",
+    "artifact": {
+      "path": "experiments/click-pr-3079/evidence/model-comparison-r2-gpt-5.5.yaml",
+      "sha256": "sha256:3de4c7c2abf3ad8fc19c0517647bfeac713c0965fdf9337e9a5cd7c95c6bd64d"
+    }
+  }
+]

@@ -1,0 +1,1 @@
+Click defines parameters in its core module, type conversion in its types module, and shell completion in its shell completion module. Follow the package conventions in the relevant source and adjacent tests. Preserve existing public behavior and add a focused regression test for the task.
