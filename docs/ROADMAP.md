@@ -48,3 +48,12 @@ Stop, merge upstream, or narrow the project if:
 - capability records cannot be made defensible across real tasks;
 - task classification requires so much organization-specific configuration that portability disappears;
 - engineering teams value benchmark reports but do not use them to inform autonomy decisions.
+
+## Cross-cutting experiment — Harness evolution and depreciation
+
+- [ ] Implement reproducible comparison manifests and evidence-lineage checks.
+- [ ] Compare two pinned models with four harness arms across three existing Click tasks, three repetitions (72 planned trials; development only).
+- [ ] Report marginal uplift, cost, latency, interventions, failures, uncertainty and advisory retain/simplify/retire decisions.
+- [ ] Follow with component ablations, sealed qualification and cross-repository transfer before changing autonomy.
+
+See [Harness Evolution Protocol](HARNESS_EVOLUTION.md). The pilot is not a new assurance primitive or runtime.

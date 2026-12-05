@@ -39,3 +39,7 @@ Do not use a shared-chat transcript as the project's source of truth. If new dis
 ## Current priority
 
 The current milestone is the first historical replay experiment. Prefer learning from real replayed tasks over adding framework abstractions. Do not write a formal RFC until the experiment has produced at least one defensible Capability and one advisory Decision.
+
+## Harness evolution
+
+For experiments that change the model or harness, read `docs/HARNESS_EVOLUTION.md`. Establish a native-agent baseline, pin configurations, measure marginal value, and retain independent acceptance verification and mandatory governance. Treat tuning evidence separately from qualification; do not inherit capability after configuration changes. Keep implementation within the four primitives and reuse Harbor.
