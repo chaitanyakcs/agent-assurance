@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "family", "state", "choices", "signals"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "family": {"enum": ["verifier", "retry", "risk", "escalation", "test_selection", "evidence_sufficiency"]},
+    "state": {"type": "string", "minLength": 1},
+    "choices": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "signals": {"type": "object", "additionalProperties": {"type": ["boolean", "integer"]}}
+  }
+}

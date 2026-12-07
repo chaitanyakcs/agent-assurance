@@ -1,0 +1,71 @@
+# System One offline comparison
+
+This development experiment tests decision output contracts, escalation,
+accounting and provider replay. The fixture generator produces 576 synthetic
+cases across verifier selection, retry, risk, escalation, test selection,
+and evidence sufficiency. Each includes an authored expected result. Missing
+facts, irrelevant text, and an untrusted instruction exercise escalation and
+robustness. These are related variations of six decision families. Agreement
+with the deterministic policy establishes fixture consistency and does not
+estimate real-world model accuracy.
+
+```sh
+python experiments/system-one/benchmark.py --repetitions 2
+python experiments/system-one/benchmark.py --questions > questions.jsonl
+python experiments/system-one/benchmark.py --replay recorded-provider-results.jsonl
+python -m pytest -q tests/test_system_one_benchmark.py
+```
+
+A provider receives the question, without its expected label. To compare an
+authorized small or frontier generative model, or a Jev endpoint, request one
+of the allowed choices and record each outcome as a JSON line under the same
+frozen question ID and repetition. Here is an illustrative response row.
+
+```json
+{"id":"risk-000","repetition":1,"elapsed_ms":23,"result":{"choice":"low","charge_usd":0.0003,"probabilities":{"low":0.7,"high":0.2,"escalate":0.1}}}
+```
+
+Known rejected calls still count toward cost and latency. Absent charges,
+latencies and probabilities remain unknown. Multiclass Brier and ten-bin ECE
+use the subset with valid normalized probability vectors, whose count is
+reported. Timing measures the whole synchronous call after the model is
+loaded. A local checkpoint's inference charge and hosted model billing are
+different measures. Energy, hardware and provisioning cost require separate
+observations.
+
+## Local Laya
+
+Use a separately provisioned environment with the official `laya` package,
+`jsonschema`, and a pinned local checkpoint containing the model and required
+tokenizer assets. This command sets Hugging Face offline mode before loading.
+
+```sh
+python experiments/system-one/benchmark.py --checkpoint /path/to/local/checkpoint --limit 8
+```
+
+See the [Laya repository](https://github.com/NandhaKishorM/laya) and
+[model card](https://huggingface.co/convaiinnovations/laya).
+The deterministic policy scored all 576 cases per repetition with perfect
+repeat agreement across two repetitions. It is the reference for checking
+the fixture design, not independent adjudication. Hosted Jev and generative
+results are pending. The replay mode makes no external requests.
+
+## Decision boundary
+
+Use deterministic checks for enforceable rules such as permissions, retry
+limits, and required evidence. Consider a typed model for a bounded judgment
+with independently adjudicated labels, calibrated confidence and a measured
+escalation policy. Escalate missing facts or unsupported responses. A richer
+model can interpret ambiguous context, but its response does not grant
+authority, satisfy an independent verifier, or establish qualification.
+
+### Verification in this change
+
+The adapter also ran three local interface cases through Laya 0.5.12 and
+PyTorch 2.15.0 using a deliberately zero-weight checkpoint. All three responses
+validated against the task choices. This verifies the API, not learned
+accuracy or calibration. The full public checkpoint download repeatedly
+timed out before it could be verified. A comparable report still needs the
+trained local checkpoint and independently recorded small and frontier
+generative-model outcomes. Preserve pinned provider/model IDs and charges
+with those replay records. The optional Jev baseline needs separate access.
