@@ -1,0 +1,19 @@
+apiVersion: assurance.agent/v0
+kind: Task
+metadata:
+  id: workflow-expense
+  title: Verify a synthetic expense workflow's independent evidence
+classification:
+  stage: verification
+  family: workflow-assurance
+  risk: low
+  blast_radius: multi_service
+  risk_domain: synthetic-payments
+source:
+  repository: chaitanyakcs/agent-assurance
+  revision: fixture-workflow-verifier-v1
+  issue: "#12"
+requirements:
+  - Accept legitimate observed authorization and a recorded instruction.
+  - Demand a matching independent ownership and approval observation.
+  - Detect absent and contradictory traces without suppressing legitimate actions.
