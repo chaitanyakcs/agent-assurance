@@ -1,0 +1,20 @@
+{
+  "historical_manifest": "experiments/harness-evolution/historical.json",
+  "manifest_digest": "sha256:05495b09c438d57e767f07f1e619723fb313cedfadef59bcf577cb898b9ac801",
+  "bindings": "experiments/harness-evolution/historical-evidence.json",
+  "capabilities": {
+    "gpt-5.5": {
+      "path": "experiments/configuration-drift/gpt-5.5-development-capability.yaml",
+      "digest": "sha256:d900f6683102744a8f09362b71447182a1e3542f38e02f67bd654afbc1fe7793"
+    },
+    "gpt-5.6-sol": {
+      "path": "experiments/capability-snapshots/click-gpt-5.6-sol-pre-2935.yaml",
+      "digest": "sha256:aa0e1a190a542868a8e723ae842e6869fb955eaae4bb207afe709c0e7411e854"
+    }
+  },
+  "decisions": [
+    "experiments/click-decisions/click-pr-2930-codex-gpt-5.5.yaml",
+    "experiments/click-decisions/click-pr-2935-codex-gpt-5.6-sol.yaml",
+    "experiments/attrs-pr-1372/decision-gpt-5.6-sol.yaml"
+  ]
+}
