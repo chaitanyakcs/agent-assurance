@@ -1,0 +1,40 @@
+# Evidence partition audit
+
+Run from the repository root after installing the package.
+
+```sh
+python experiments/evidence-partitions/audit.py
+python -m pytest -q tests/test_evidence_partitions.py
+```
+
+The index binds 37 archived Evidence records by ID, task and byte digest. The
+Click archive and early attrs exploratory run are development records. The
+predeclared attrs #1372 prospective run is archived transfer evidence for
+that original configuration and scope. The four Click #3152 observations
+remain visible but excluded because its no-op control passed. Counts are by
+exact configuration digest and partition, with legacy unidentified records
+reported separately. Success requires an independent passing verification.
+No partition gets a combined score or implicit qualification credit.
+
+The two public Click candidates are the Pyright compatibility and wheel
+license-metadata exercises. They are screening candidates only. A curator
+still needs to provision private verifier packages, prove fail-before and
+pass-after, and freeze the tested task identity and release record outside
+agent access. Existing public task identifiers and the retrospective corpus
+cannot establish a seal. The index can quarantine a task that leaks into
+development. A matching curated seal and control outcomes are trusted
+inputs, not a cryptographic claim about curator independence.
+
+attrs remains suitable for a transfer suite. The first package has archived
+no-op and Oracle controls. Three further public candidates cover field
+transformation, initialization argument propagation, and optional-validator
+typing. Their packages and controls are pending. See the candidate URLs in
+[index.json](index.json) and the [first attrs trial](../../docs/CROSS_REPOSITORY_PROSPECTIVE_TRIAL.md).
+
+A material change to model, runtime, instructions, context, tool surface,
+orchestration, permissions, network policy, or an agent-visible verifier
+creates a distinct configuration. Qualification for that configuration must
+come from genuinely sealed evidence. Future operational records have a
+separate partition. The report shows the pre-existing advisory Decisions
+next to partition counts for context. These retrospective totals do not
+alter the exact Decision-time basis or permissions.

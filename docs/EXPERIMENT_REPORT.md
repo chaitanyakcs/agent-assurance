@@ -238,3 +238,12 @@ Do not begin enforcement or write an RFC until vendor neutrality, repeat-trial
 behavior, and cross-repository portability have been demonstrated. Stop or
 narrow the project if teams find the benchmark useful but would not consume
 Capability or Decision records in autonomy workflows.
+
+## Retrospective partition audit
+
+The [partition audit](../experiments/evidence-partitions/README.md) covers 37
+archived observations. It classifies 36 as development and one prospective
+attrs result as archived transfer. Four observations in development are
+quarantined because the Click #3152 no-op control passed. There are no sealed
+qualification or operational observations in this index. Existing historical
+Evidence remains byte-identical.
