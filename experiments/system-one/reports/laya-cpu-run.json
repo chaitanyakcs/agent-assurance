@@ -1,0 +1,15 @@
+{
+  "model": "convaiinnovations/laya",
+  "revision": "ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5",
+  "checkpoint_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+  "suite": "576 synthetic development cases, two repetitions",
+  "device": "cpu",
+  "platform": "Darwin arm64",
+  "OMP_NUM_THREADS": 4,
+  "python": "3.12.16",
+  "laya": "0.5.12",
+  "torch": "2.15.0",
+  "transformers": "5.26.0",
+  "observations": "laya-cpu-observations.jsonl",
+  "observations_sha256": "a8efd260a5320eee8e23342ad19f4bfc274aec39ccc83bb0f74f3091987cb688"
+}

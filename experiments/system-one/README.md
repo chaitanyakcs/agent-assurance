@@ -69,3 +69,39 @@ timed out before it could be verified. A comparable report still needs the
 trained local checkpoint and independently recorded small and frontier
 generative-model outcomes. Preserve pinned provider/model IDs and charges
 with those replay records. The optional Jev baseline needs separate access.
+
+## Trained Laya run
+
+A later run used the official English checkpoint from
+[ed6524f](https://huggingface.co/convaiinnovations/laya/tree/ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5)
+after verifying the complete weight file against its published SHA-256.
+The [run record](reports/laya-cpu-run.json) pins the device and package versions.
+Two passes through 576 synthetic cases produced 1,152 valid decisions. Laya
+matched 542 labels (47.0%), correctly escalated 304 of the 600 cases that
+required it, and escalated unnecessarily 146 times. Repeat agreement was
+576/576. Per-call CPU latency was 125.2 ms p50 and 136.7 ms p95 on this host;
+model loading and provisioning are outside those times. No provider billing
+was observed. Multiclass Brier was 0.6594 and the ten-bin ECE was 0.1543 on
+this fixture distribution. The package clamped an out-of-range temperature
+for choices with at least 11 options. Every case in this run had three.
+
+The deterministic policy's 1,152/1,152 result is expected on a suite authored
+from that policy. It shows that the fixture can distinguish policy rules
+from model decisions, and supplies no external validity. The learned model
+missed many evidence-sufficiency and escalation labels even though every
+response was shaped correctly. Those results do not generalize to other
+states, prompts or model families.
+
+```sh
+OMP_NUM_THREADS=4 python experiments/system-one/benchmark.py \
+  --checkpoint /path/to/verified/checkpoint --repetitions 2 \
+  --observations local-observations.jsonl
+python experiments/system-one/benchmark.py --repetitions 2 \
+  --replay experiments/system-one/reports/laya-cpu-observations.jsonl
+```
+
+The [summary](reports/laya-cpu-summary.json) preserves exact counts by
+decision family. The recorded samples allow scoring without loading a
+checkpoint or contacting a provider. The small and frontier generative
+baselines still need pinned recorded responses and observed usage. Hosted
+Jev remains optional.

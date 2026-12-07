@@ -236,6 +236,8 @@ def main():
     mode.add_argument("--replay", type=Path, help="JSON Lines recorded model decisions")
     mode.add_argument("--questions", action="store_true", help="Emit questions without expected labels")
     parser.add_argument("--limit", type=int, help="Limit the offline experiment to a small smoke sample")
+    parser.add_argument("--observations", type=Path,
+                        help="Write replayable JSON Lines to this path")
     parser.add_argument("--device", choices=("cpu", "mps"), default="cpu",
                         help="Device for the local checkpoint")
     args = parser.parse_args()
@@ -266,8 +268,20 @@ def main():
     else:
         rows = collect(Rules(), cases, args.repetitions)
         provider = "deterministic fixture policy"
+    rows = list(rows)
     report = evaluate(cases, rows, args.repetitions)
-    print(json.dumps({"dataset": "synthetic development", "provider": provider, **report}, indent=2))
+    if args.observations:
+        with args.observations.open("w", encoding="utf-8") as output:
+            for row in rows:
+                output.write(json.dumps(row, allow_nan=False) + "\n")
+    by_family = {}
+    for family in FAMILIES:
+        selected = [fixture for fixture in cases if fixture.question.family == family]
+        ids = {case.question.id for case in selected}
+        if selected:
+            by_family[family] = evaluate(selected, (row for row in rows if row["id"] in ids), args.repetitions)
+    print(json.dumps({"dataset": "synthetic development", "provider": provider,
+                      **report, "by_family": by_family}, indent=2))
 
 
 if __name__ == "__main__":
