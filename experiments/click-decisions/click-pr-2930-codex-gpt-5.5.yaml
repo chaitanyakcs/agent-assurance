@@ -9,6 +9,8 @@ subject:
   configuration: harbor/codex@0.152.1/gpt-5.5
   configuration_digest: sha256:3810c2f1b478418758d7588c996eebab8977c38d8adb19c39d65f9685d2ee183
 capability:
+  match_status: matched
+  qualification_status: insufficient_evidence
   ref: capability-click-bugfix-codex-0-152-1-default
   required: L1
   demonstrated: L0

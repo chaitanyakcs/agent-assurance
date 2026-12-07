@@ -9,6 +9,8 @@ subject:
   configuration: example-agent-v1
   configuration_digest: sha256:example
 capability:
+  match_status: matched
+  qualification_status: valid
   ref: capability-001
   required: L3
   demonstrated: L3
