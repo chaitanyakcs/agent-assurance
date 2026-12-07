@@ -45,10 +45,12 @@
         },
         "qualification_status": {"enum": ["valid", "stale", "revoked", "insufficient_evidence"]},
         "ref": {"type": "string", "minLength": 1},
+        "ref_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "minLength": 71, "maxLength": 71},
         "required": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
         "demonstrated": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
         "confidence": {"enum": ["low", "medium", "high"]}
       },
+      "dependentRequired": {"ref_digest": ["ref", "match_status", "qualification_status"]},
       "if": {"required": ["match_status"]},
       "then": {
         "if": {"properties": {"match_status": {"const": "none"}}},

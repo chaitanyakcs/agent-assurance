@@ -47,6 +47,7 @@ def test_legacy_records_with_or_without_reference_still_validate(decision):
     assessment = decision["capability"]
     assessment.pop("match_status")
     assessment.pop("qualification_status")
+    assessment.pop("ref_digest")
     SCHEMA.validate(decision)
     assessment.pop("ref")
     SCHEMA.validate(decision)

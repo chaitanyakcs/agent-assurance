@@ -13,7 +13,8 @@
       "additionalProperties": false,
       "required": ["id"],
       "properties": {
-        "id": {"type": "string", "minLength": 1}
+        "id": {"type": "string", "minLength": 1},
+        "supersedes_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "minLength": 71, "maxLength": 71}
       }
     },
     "subject": {

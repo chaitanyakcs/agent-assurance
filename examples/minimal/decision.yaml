@@ -12,6 +12,7 @@ capability:
   match_status: matched
   qualification_status: valid
   ref: capability-001
+  ref_digest: sha256:a2eb3db038bd9fe25a84ac7a34b785985c24d38a41afa8b57a570213dda55f69
   required: L3
   demonstrated: L3
   confidence: high

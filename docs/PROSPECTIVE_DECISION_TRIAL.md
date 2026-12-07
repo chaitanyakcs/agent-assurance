@@ -77,14 +77,17 @@ action occurred. The `open_pr` and `merge` requirements therefore remain
 unsatisfied. One held-out success expands the Capability to seven successful
 trials across four unique tasks but does not justify promotion from L0.
 
-## Schema finding
+## Audit the Decision-time Capability
 
-The Decision references a Capability by mutable `metadata.id`, but the v0
-schema cannot pin the exact Capability document revision or digest used at
-decision time. Updating the Capability with this new Evidence changes the
-referenced record from 6/6 on three tasks to 7/7 on four tasks. Commit `9190598`
-is therefore required to reconstruct the actual pre-run basis.
+The original Decision referenced a Capability ID. The post-run update kept
+the ID and changed the support set from six to seven successful trials. The
+current Decision pins the exact pre-run Capability recovered from commit
+`9190598`. The archived record supplies the original level, confidence,
+configuration digest and six Evidence IDs. The seven-trial record explicitly
+supersedes it.
 
-This is an important provenance mismatch, but one experiment is not enough to
-choose the correct schema field. The schema remains unchanged; the mismatch is
-recorded here for the next design decision.
+```sh
+aa decision-basis decision-click-pr-2935-codex-0-153-4-gpt-5-6-sol-prospective
+```
+
+See [D-014](DECISIONS.md#d-014--pin-the-capability-version-used-by-a-decision).
