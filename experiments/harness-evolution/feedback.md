@@ -1,0 +1,1 @@
+Before finalizing, run the existing public tests relevant to the change. Use their output to diagnose failures and rerun after corrections. New tests written in the workspace may also be used. The independent acceptance verifier remains inaccessible from the workspace.
