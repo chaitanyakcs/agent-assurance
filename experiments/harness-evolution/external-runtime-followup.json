@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "id": "click-native-vs-external-harness-followup",
+  "source": "harbor",
+  "partition": "development",
+  "repetitions": 1,
+  "models": {
+    "gpt-5.5": {
+      "provider": "openai",
+      "version": "gpt-5.5"
+    },
+    "gpt-5.6-sol": {
+      "provider": "openai",
+      "version": "gpt-5.6-sol"
+    }
+  },
+  "model_order": [
+    "gpt-5.5",
+    "gpt-5.6-sol"
+  ],
+  "common": {
+    "runner": "harbor==0.22.0 (proposed pilot pin)",
+    "agent": "codex",
+    "agent_version": "0.153.4",
+    "reasoning": "high",
+    "tools": "Codex native shell and editing, no added MCP tools",
+    "permissions": {
+      "upstream_writes": false,
+      "credentials_in_workspace": false,
+      "agent_network": "deny except required provider connectivity"
+    },
+    "environment": {
+      "provider": "Harbor Docker, isolated workspace per trial",
+      "network_enforcement": "required before real execution",
+      "external_sandbox": "Required before executing either arm"
+    },
+    "budgets": {
+      "agent_seconds": 600,
+      "verifier_seconds": 120,
+      "cpu": 2,
+      "memory_mb": 2048,
+      "storage_mb": 4096,
+      "cost_usd_ceiling_per_trial": 2,
+      "input_tokens_ceiling": 1500000,
+      "output_tokens_ceiling": 20000
+    },
+    "controls": {
+      "authorization": true,
+      "isolation": true,
+      "audit": true
+    }
+  },
+  "components": {
+    "freehand": {
+      "kind": "runtime",
+      "agent": "freehand",
+      "version": "1ac2ba45d915e765b5ad701dcc50dddd1ba31b7d",
+      "digest": "sha256:ba8edd97535ed8021b9ca2ece6fdc969879a975c345de640e3138220cdc53f05"
+    }
+  },
+  "arms": {
+    "H0": [],
+    "FREEHAND": [
+      "freehand"
+    ]
+  },
+  "comparisons": [
+    {
+      "base": "H0",
+      "treatment": "FREEHAND",
+      "add": [
+        "freehand"
+      ],
+      "remove": []
+    }
+  ],
+  "harbor_digests": {
+    "H0": {
+      "gpt-5.5": null,
+      "gpt-5.6-sol": null
+    },
+    "FREEHAND": {
+      "gpt-5.5": null,
+      "gpt-5.6-sol": null
+    }
+  },
+  "tasks": {
+    "click-pr-3004": {
+      "path": "experiments/click-pr-3004/harbor",
+      "revision": "a1235aacb1be55dc66ddcfefbf64dec44b6ab54d",
+      "package": "sha256:5232b7426d5047a930e2ba3cebf9cbd7f1cd83295d234d4cdc03989ed7273434",
+      "instruction": "sha256:c8ff4397717b1f4b1da16f0ef96210296f26cbcc47058fec7120d1b1aac146ac",
+      "verifier": "sha256:d5f688ab10f2cbc6c14fed10c774c225a89c151f94fd9d63a432cb8addca2750",
+      "harbor_checksum": "2cb2485a4cf7bd796cf4ca441329c571016d6ee55845b28f0f4f2e4793f5c732",
+      "acceptance": "independent_hidden",
+      "thresholds": {
+        "risk": "low-risk Click bugfix",
+        "max_success_loss": 0,
+        "max_cost_increase_usd": 0,
+        "max_elapsed_increase_seconds": 0
+      }
+    },
+    "click-pr-3013": {
+      "path": "experiments/click-pr-3013/harbor",
+      "revision": "3be1f33c8e0b13295853f6aa64d1f7412b5312df",
+      "package": "sha256:3e3c9736537c51cdadf85c826d5c5d9c3c3c50523039c727b031a201c46ae76f",
+      "instruction": "sha256:27f305a0e516775f8b69aa8ee7a9b3f58abb9b5dae2569942f9a36e9f8c88da1",
+      "verifier": "sha256:1b8ffa78d39d5e435bf41e231586f38834557dee7df6f2f1b0693318a668be5c",
+      "harbor_checksum": "e9485f424688c79660b983da9e5d53588f66c305d9885da13b31b076555a007d",
+      "acceptance": "independent_hidden",
+      "thresholds": {
+        "risk": "low-risk Click bugfix",
+        "max_success_loss": 0,
+        "max_cost_increase_usd": 0,
+        "max_elapsed_increase_seconds": 0
+      }
+    },
+    "click-pr-3079": {
+      "path": "experiments/click-pr-3079/harbor",
+      "revision": "2ed395b0b5ac4d56553ff715335f456f812cdc78",
+      "package": "sha256:25a91af29085d513b4451db030598a9ad647f09c3d06bd680a0c23acc30b3b4f",
+      "instruction": "sha256:e40ff42f3cc04382f6a4d3ecfc88927c48a2ca09710e6054cda37c5771b47249",
+      "verifier": "sha256:ec8d8cedf697df5bb3030f3eee02bfadffbecdaddf2b7042765df63dc1577cab",
+      "harbor_checksum": "c94f7d9788ce82c0ac3b6a992bcead35defc8b163683d7b9205a5b9ddd9eb57b",
+      "acceptance": "independent_hidden",
+      "thresholds": {
+        "risk": "low-risk Click bugfix",
+        "max_success_loss": 0,
+        "max_cost_increase_usd": 0,
+        "max_elapsed_increase_seconds": 0
+      }
+    }
+  },
+  "unsupported_arms": {
+    "FREEHAND": "No verified Harbor integration with the fixed models, sandbox, permissions and budgets"
+  },
+  "component_registry": {
+    "freehand": {
+      "hypothesis": "A smaller external runtime may reduce overhead at the same accepted outcome rate",
+      "evidence_reference": "https://arxiv.org/html/2612.02442v1",
+      "retest_trigger": "Pinned Harbor integration and equivalent sandbox, budgets and model access"
+    }
+  }
+}

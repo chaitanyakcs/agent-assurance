@@ -139,3 +139,49 @@ controls, smoke runs or paid executions were performed in this change.
 Any autonomy decision requires independently sealed qualification and
 cross-repository transfer evidence. The attrs replay remains a follow-up.
 Update H14 in the research repository after measured results are available.
+
+## Follow-up designs and usage attribution
+
+The original `pilot.json` remains unchanged. The optional
+[external-runtime manifest](external-runtime-followup.json) pins a
+[Freehand commit](https://github.com/microsoft/FreeHand/commit/1ac2ba45d915e765b5ad701dcc50dddd1ba31b7d)
+for comparison with the native agent. A runtime substitution changes the
+whole agent and is reported separately from a component ablation. Freehand
+is explicitly unsupported in this cohort until equivalent Harbor integration,
+model access, external isolation, permissions, and budgets are verified.
+
+[The skills and orchestration manifest](skill-orchestration-followup.json)
+uses separate H2, H3, orchestration-only and H4 arms. It reports the interaction
+within each model as the change in the skills effect when orchestration is
+present. A component registry pins the hypothesis, evidence reference and
+retest trigger alongside version and report advisories. These designs are
+separate from the initial 72 planned executions.
+
+Bindings may include a checksummed `skill_trace.artifact` and independently
+observed booleans for availability, metadata exposure, selection, body loading,
+invocation, and adherence. Assigned arm remains the grouping for comparisons.
+Silence in the trace yields unknown, and does not count as definitive
+non-invocation. A checksummed `usage_attribution.artifact` can accompany
+delegated call counts and observed delegated charges. Repeated instruction
+and tool-schema token estimates belong in the explicitly named proxy fields.
+Report cached inputs separately from all inputs, and keep proxy counts
+separate from actual charges. Cost per independently accepted outcome still
+includes all planned observed attempts, including failed attempts.
+
+```sh
+E=experiments/harness-evolution
+aa experiment matrix "$E/external-runtime-followup.json"
+aa experiment compare "$E/skill-orchestration-followup.json" "$E/empty-evidence.json"
+python -m pytest -q tests/test_comparison.py
+```
+
+The [Freehand study](https://arxiv.org/html/2612.02442v1) motivates a
+whole-runtime comparison and explicitly leaves containment to the execution
+environment. [HarnessTax](https://arxiv.org/html/2612.05657v1) motivates
+component attribution. Its public benchmark setting, selected runtimes, and
+provider format translation limit transfer to interactive or safety work.
+The [leaderboard audit](https://arxiv.org/html/2612.00693v1) motivates matched
+four-cell contrasts and reports that public submissions do not reliably pin
+those conditions. None of these findings substitutes for the local pilot.
+No follow-up arms were executed. Research interpretation remains in
+[LLM DeepDive #5](https://github.com/chaitanyakcs/llm-deepdive/issues/5).
