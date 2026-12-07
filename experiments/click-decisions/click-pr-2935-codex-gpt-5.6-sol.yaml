@@ -9,6 +9,8 @@ subject:
   configuration: harbor/codex@0.153.4/gpt-5.6-sol
   configuration_digest: sha256:9cad03899b69e3cc782d8b4eeb64717f9041b8c943603f6638bfc35610adef7a
 capability:
+  match_status: matched
+  qualification_status: insufficient_evidence
   ref: capability-click-bugfix-codex-0-153-4-gpt-5-6-sol
   required: L1
   demonstrated: L0

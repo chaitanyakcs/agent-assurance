@@ -37,12 +37,34 @@
     "capability": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["required", "demonstrated", "confidence"],
+      "required": ["required"],
       "properties": {
+        "match_status": {
+          "enum": ["none", "matched", "out_of_scope"],
+          "description": "Whether a Capability matched the Decision scope at decision time."
+        },
+        "qualification_status": {"enum": ["valid", "stale", "revoked", "insufficient_evidence"]},
         "ref": {"type": "string", "minLength": 1},
         "required": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
         "demonstrated": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
         "confidence": {"enum": ["low", "medium", "high"]}
+      },
+      "if": {"required": ["match_status"]},
+      "then": {
+        "if": {"properties": {"match_status": {"const": "none"}}},
+        "then": {
+          "not": {"anyOf": [
+            {"required": ["ref"]},
+            {"required": ["demonstrated"]},
+            {"required": ["confidence"]},
+            {"required": ["qualification_status"]}
+          ]}
+        },
+        "else": {"required": ["ref", "demonstrated", "confidence", "qualification_status"]}
+      },
+      "else": {
+        "required": ["demonstrated", "confidence"],
+        "not": {"required": ["qualification_status"]}
       }
     },
     "permissions": {

@@ -68,14 +68,11 @@ This result also shows why repository scope matters: the same configuration can
 succeed outside its recorded scope, but that fact should create new Evidence
 rather than retroactively broadening the old Capability.
 
-## Schema finding
+## Explicit matching status
 
-The v0 Decision schema requires a `capability` assessment but has no explicit
-representation for "no matching Capability." This trial used `demonstrated: L0`
-with no `capability.ref`. That is valid but ambiguous: L0 can mean either weak
-matching evidence or no matching evidence at all.
-
-The mismatch is documented here instead of changing the schema after one
-cross-repository example. Together with the mutable Capability-reference issue
-found in the Click #2935 trial, it is now a concrete candidate for the next
-small schema decision.
+The original Decision recorded `demonstrated: L0` without a Capability
+reference. That historical encoding could also describe weak evidence for a
+matching Capability. The current record uses `match_status: none` and records
+the required level without claiming a demonstrated level or confidence. The
+Click #2935 Decision uses `match_status: matched` with `demonstrated: L0` and
+`qualification_status: insufficient_evidence`. See [D-013](DECISIONS.md#d-013--record-capability-matching-at-decision-time).

@@ -178,3 +178,30 @@ Use native-agent controls, controlled interventions and ablation to measure the 
 **Why:** Model capability and economics change; a once-beneficial workflow may become redundant or harmful. The Bitter Lesson motivates a falsifiable experiment, not an assumption that all harnesses will disappear.
 
 **Consequence:** Implement only thin comparison/evidence tooling around Harbor; retain four assurance primitives and advisory-only decisions. See [Harness Evolution Protocol](HARNESS_EVOLUTION.md).
+
+---
+
+## D-013 — Record Capability matching at Decision time
+
+**Status:** Accepted.
+
+New Decision records explicitly describe the Capability considered for the task.
+`capability.match_status` is `none` when there was no candidate to reference,
+`matched` when the referenced Capability matched the Decision scope, or
+`out_of_scope` when a referenced Capability was considered and excluded by scope.
+A Decision with no match records the required level alone. A Decision with a
+reference records the observed level, confidence, and `qualification_status`
+(`valid`, `insufficient_evidence`, `stale`, or `revoked`). Scope matching and
+the validity of the qualification are independent facts. An out-of-scope
+Capability's level and confidence describe that record in its own scope.
+
+**Evidence:** The audit found four committed Decisions. The minimal example and
+the two Click Decisions supplied a reference. Both Click records described
+matched, insufficient L0 evidence. The attrs #1372 Decision omitted a reference
+because the then-existing Click Capability did not qualify the attrs task.
+These four records have explicit matching status. Permissions are unchanged.
+
+**Compatibility:** Older v0 Decisions keep their original validation rules.
+A missing `match_status` leaves the scope match unspecified. Migrate a legacy
+record only when its contemporaneous basis establishes the match and validity.
+These fields describe the Decision-time assessment and do not determine permissions.
