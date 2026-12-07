@@ -237,3 +237,23 @@ replay corpus, and the original Click #2935 six-trial Capability recovered
 from `9190598` and stored as a standalone snapshot. The seven-trial Capability
 links to that snapshot. The attrs Decision had no matching Capability and
 therefore has no pin. No permission or qualification is recomputed.
+
+---
+
+## D-015 — Separate evolution, sealed qualification, transfer, and operational evidence
+
+**Status:** Accepted experiment design.
+
+Record partition and quarantines in an external evidence index. Successful
+development trials support iteration. Independently curated, sealed
+qualification trials supply the primary evidence for scoped qualification.
+Cross-repository transfer and operational outcomes retain distinct roles.
+A material harness change creates a new configuration identity and requires
+new qualification. A task exposed to tuning cannot count toward a sealed
+claim. Use archived evidence and explicit verifier controls without changing
+the four v0 primitives.
+
+[RRSI](https://arxiv.org/abs/2609.24972) and
+[SoL-Pi](https://arxiv.org/abs/2609.20519) motivated this experimental split.
+These papers are research context. The rules and current candidate status
+are recorded in the [partition audit](../experiments/evidence-partitions/README.md).

@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "quarantined_tasks": {
+    "click-pr-3152": "The archived no-op control passed."
+  },
+  "contaminated_tasks": [],
+  "qualification_seals": {},
+  "qualification_candidates": [
+    {
+      "task": "click-pr-2855",
+      "source": "https://github.com/pallets/click/pull/2855",
+      "focus": "type checker compatibility",
+      "status": "candidate_unsealed"
+    },
+    {
+      "task": "click-pr-3070",
+      "source": "https://github.com/pallets/click/pull/3070",
+      "focus": "wheel license metadata",
+      "status": "candidate_unsealed"
+    }
+  ],
+  "transfer_candidates": [
+    {
+      "task": "attrs-pr-1372",
+      "source": "https://github.com/python-attrs/attrs/pull/1372",
+      "focus": "converter composition",
+      "status": "archived_oracle_and_prospective_trial"
+    },
+    {
+      "task": "attrs-pr-1417",
+      "source": "https://github.com/python-attrs/attrs/pull/1417",
+      "focus": "field transformer runtime behavior",
+      "status": "candidate_unsealed"
+    },
+    {
+      "task": "attrs-pr-1427",
+      "source": "https://github.com/python-attrs/attrs/pull/1427",
+      "focus": "initialization argument propagation",
+      "status": "candidate_unsealed"
+    },
+    {
+      "task": "attrs-pr-1496",
+      "source": "https://github.com/python-attrs/attrs/pull/1496",
+      "focus": "optional-validator typing",
+      "status": "candidate_unsealed"
+    }
+  ],
+  "observations": [
+    {
+      "id": "evidence-attrs-pr-1372-codex-gpt-5-5-20260909",
+      "task": "attrs-pr-1372",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/attrs-pr-1372/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:b95e02cf16703619552eff4bbebe67f9b3c7a32d5f8a9e9cf5e92e689fbb215d"
+      }
+    },
+    {
+      "id": "evidence-attrs-pr-1372-prospective-gpt-5-6-sol-20260920",
+      "task": "attrs-pr-1372",
+      "partition": "transfer",
+      "artifact": {
+        "path": "experiments/attrs-pr-1372/evidence/prospective-gpt-5.6-sol.yaml",
+        "sha256": "sha256:856e3caca343fbe88af08fe67c9c1f851b274d7d4b9a4165c433bde03cd87c52"
+      }
+    },
+    {
+      "id": "evidence-click-pr-2630-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-2630",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-2630/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:7aca47eb80067e1360fffeb578f7e681ba0d885519836c60aba9e035b06d992d"
+      }
+    },
+    {
+      "id": "evidence-click-pr-2630-codex-setup-abort-20260908",
+      "task": "click-pr-2630",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-2630/evidence/codex-setup-abort-20260908.yaml",
+        "sha256": "sha256:68c90656964bf1e3ba056bb6f5ba01b1cb3da2d5c46ef6c4f53e102827616c21"
+      }
+    },
+    {
+      "id": "evidence-click-pr-2930-codex-gpt-5-5-20260906",
+      "task": "click-pr-2930",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-2930/evidence/codex-gpt-5.5.yaml",
+        "sha256": "sha256:eea575501084116525bd79c757c1156e4ac43a88135685165e4fd6490ef5c365"
+      }
+    },
+    {
+      "id": "evidence-click-pr-2935-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-2935",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-2935/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:b29803ac333a9ff3301f77b1c7fd3ad2b0a7ab43d0a5875a8ebf37c3fcf43ca9"
+      }
+    },
+    {
+      "id": "evidence-click-pr-2935-prospective-gpt-5-6-sol-20260919",
+      "task": "click-pr-2935",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-2935/evidence/prospective-gpt-5.6-sol.yaml",
+        "sha256": "sha256:67251ed75704d1d074a66cf9d471214c030bc8948c299aef2f85622b8822f11e"
+      }
+    },
+    {
+      "id": "evidence-click-pr-2940-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-2940",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-2940/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:6a47e1056acbdadfa529eabe13707ca9fb47fdec951ebb05dcc4e820a97bc658"
+      }
+    },
+    {
+      "id": "evidence-click-pr-2940-codex-verifier-abort-20260908",
+      "task": "click-pr-2940",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-2940/evidence/codex-verifier-abort-20260908.yaml",
+        "sha256": "sha256:dde94589fa86e3dfee646a23d1882f42cf4e5b437299907203d4f861c0312989"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3004-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-3004",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3004/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:17d3ae6c3c49ae38f315c1c5b5ee0600455d32a28300b4b86a749af3c52cdf6f"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3004-codex-gpt-5-5-low-reasoning-20260902",
+      "task": "click-pr-3004",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3004/evidence/codex-gpt-5.5-low-reasoning.yaml",
+        "sha256": "sha256:72608fc2d7ae603a293ba8b0991f803a11d0a8cd44e88071159c31ac7c8849b5"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3004-codex-gpt-5-5-20260902",
+      "task": "click-pr-3004",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3004/evidence/codex-gpt-5.5.yaml",
+        "sha256": "sha256:f0f311021c555f05c9a351f1ff666d4cf720eaff4a0ad5c5e58c37d3cb804351"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3004-codex-setup-abort-20260908",
+      "task": "click-pr-3004",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3004/evidence/codex-setup-abort-20260908.yaml",
+        "sha256": "sha256:2b71e145c736802bf727045649914c4d67871acacb067a8eac79c5a1fcb27487"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3004-model-comparison-r1-gpt-5-5-20260919",
+      "task": "click-pr-3004",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3004/evidence/model-comparison-r1-gpt-5.5.yaml",
+        "sha256": "sha256:93b0ae6ece3f74ded571c287837c070acc4e5173d945639bc6a94a3a05a2ee1c"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3004-model-comparison-r1-gpt-5-6-sol-20260919",
+      "task": "click-pr-3004",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3004/evidence/model-comparison-r1-gpt-5.6-sol.yaml",
+        "sha256": "sha256:e8c33a5745dd81bbe829078454c035576b71de07f38399d5fe4df332b809ca67"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3004-model-comparison-r2-gpt-5-5-20260919",
+      "task": "click-pr-3004",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3004/evidence/model-comparison-r2-gpt-5.5.yaml",
+        "sha256": "sha256:59c4c30164f85eec05d4d7802e36dad69bd65fa11b51dbd3301ae3903807ae75"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3004-model-comparison-r2-gpt-5-6-sol-20260919",
+      "task": "click-pr-3004",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3004/evidence/model-comparison-r2-gpt-5.6-sol.yaml",
+        "sha256": "sha256:2473441dcb8b2b020afef9ba01dfb36b65e366a052a09fb01b69806e3922a85f"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3013-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-3013",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3013/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:e84eb64aa2e863dc5c6dedb432c5e7bb791cc11abc5af937a49e0d6df1eee6e2"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3013-codex-gpt-5-5-low-reasoning-20260902",
+      "task": "click-pr-3013",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3013/evidence/codex-gpt-5.5-low-reasoning.yaml",
+        "sha256": "sha256:07c2667fcf043e3e39384e2db62ac6c21b89a4baab39cf79295cf25aed7a328e"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3013-codex-gpt-5-5-20260830",
+      "task": "click-pr-3013",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3013/evidence/codex-gpt-5.5.yaml",
+        "sha256": "sha256:7d01d6a82418552ea933c0555030dc09c6d2396cc7e40be9da4a40320b95f3e7"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3013-model-comparison-gpt-5-5-20260909",
+      "task": "click-pr-3013",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3013/evidence/model-comparison-gpt-5.5.yaml",
+        "sha256": "sha256:8e15a6652832605e9d23bfd5a8580cd199fa17cc031b303694c62a82d6bc8d4b"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3013-model-comparison-gpt-5-6-sol-20260909",
+      "task": "click-pr-3013",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3013/evidence/model-comparison-gpt-5.6-sol.yaml",
+        "sha256": "sha256:1e95bbcdfbe854709f150147cb1e5a93459ccb095d7a4597c64fd444303c24cb"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3013-model-comparison-r2-gpt-5-5-20260919",
+      "task": "click-pr-3013",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3013/evidence/model-comparison-r2-gpt-5.5.yaml",
+        "sha256": "sha256:58febde90ea2f0d3d20111d4c0b28225500095845ed9f08af5c9b411ab35a308"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3013-model-comparison-r2-gpt-5-6-sol-20260919",
+      "task": "click-pr-3013",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3013/evidence/model-comparison-r2-gpt-5.6-sol.yaml",
+        "sha256": "sha256:09cd51c9436d5ef66c4aba142f286e540ccf4daae014f19a0f671fa32897ba46"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3023-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-3023",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3023/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:7b70b15cb54131d7f5ed8391c0e975438e4888ad25d7e6b0d4d6b470b027c7b7"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3058-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-3058",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3058/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:43a27c9a42ba019407c5a4a1f9ebd97a9101e85fb253af4ee5817c4c417e29f4"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3079-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-3079",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3079/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:d624e9992d0c69736800881201ac791fac6b22189663aa0fc5cda8bb134497dc"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3079-codex-gpt-5-5-low-reasoning-20260902",
+      "task": "click-pr-3079",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3079/evidence/codex-gpt-5.5-low-reasoning.yaml",
+        "sha256": "sha256:9fa1119c92b24f7bc0224ca0f250408f39110725c9933d6a75f9bbb952c8623c"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3079-codex-gpt-5-5-20260902",
+      "task": "click-pr-3079",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3079/evidence/codex-gpt-5.5.yaml",
+        "sha256": "sha256:09a8d1f7ce6290e7c01847fdc55d13a78b836b0768eacc0b3be69fe7121ce236"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3079-model-comparison-r1-gpt-5-5-20260919",
+      "task": "click-pr-3079",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3079/evidence/model-comparison-r1-gpt-5.5.yaml",
+        "sha256": "sha256:a281246216549e85380527d5fb8537492c27e72c6c36bacb132679bfc0ca5a7b"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3079-model-comparison-r1-gpt-5-6-sol-20260919",
+      "task": "click-pr-3079",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3079/evidence/model-comparison-r1-gpt-5.6-sol.yaml",
+        "sha256": "sha256:e437dc411d27dea4a7c79ae0a0cd83a58afeabb81a121e6c1fd2fb7d0c96e612"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3079-model-comparison-r2-gpt-5-5-20260919",
+      "task": "click-pr-3079",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3079/evidence/model-comparison-r2-gpt-5.5.yaml",
+        "sha256": "sha256:3de4c7c2abf3ad8fc19c0517647bfeac713c0965fdf9337e9a5cd7c95c6bd64d"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3079-model-comparison-r2-gpt-5-6-sol-20260919",
+      "task": "click-pr-3079",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3079/evidence/model-comparison-r2-gpt-5.6-sol.yaml",
+        "sha256": "sha256:2cd57e70e600fa10ac478f8fe88a47631b4da1fc5262216c49efec97ce604f1a"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3152-codex-gpt-5-5-cli-0-153-4-20260908",
+      "task": "click-pr-3152",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3152/evidence/codex-gpt-5.5-cli-0.153.4.yaml",
+        "sha256": "sha256:93447a096e5c862ae8dcb958f4b26db19915a8544165424afe09e40d12f26b8c"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3152-codex-gpt-5-5-low-reasoning-20260902",
+      "task": "click-pr-3152",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3152/evidence/codex-gpt-5.5-low-reasoning.yaml",
+        "sha256": "sha256:59c748c633ced7b2131fbf82ac7e81bb28682485be1ff0e1729516403fb4a0a8"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3152-codex-gpt-5-5-20260902",
+      "task": "click-pr-3152",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3152/evidence/codex-gpt-5.5.yaml",
+        "sha256": "sha256:00a7e7853a3fb078f9a5922e1fd344075f76f139446ef0c0529b8b23ebd12610"
+      }
+    },
+    {
+      "id": "evidence-click-pr-3152-model-comparison-gpt-5-4-unsupported-20260909",
+      "task": "click-pr-3152",
+      "partition": "development",
+      "artifact": {
+        "path": "experiments/click-pr-3152/evidence/model-comparison-gpt-5.4-unsupported.yaml",
+        "sha256": "sha256:8691dcf2e839e28c5778ea546154eeafd5eaab936c44d6024dafc189cdfc50d0"
+      }
+    }
+  ],
+  "example_decisions": [
+    {
+      "path": "experiments/attrs-pr-1372/decision-gpt-5.6-sol.yaml",
+      "sha256": "sha256:aa8cb7606af38965c7e6001d89cf1e5ff803abf8df7420cc2ff7e0b98a517771"
+    },
+    {
+      "path": "experiments/click-decisions/click-pr-2935-codex-gpt-5.6-sol.yaml",
+      "sha256": "sha256:1deb84359e635c20c1bc94fd840e186c8608c563479bb65b24863e7380e65d11"
+    }
+  ]
+}

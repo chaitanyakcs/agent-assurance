@@ -246,3 +246,13 @@ As of 2026-09-08:
 Use the [differential verification experiment](DIFFERENTIAL_VERIFICATION.md)
 to check verifier sensitivity before adding a migration task, and compare
 Hurdle with Harbor on the same pinned fixtures before expanding the suite.
+
+## Evidence partitions for subsequent generations
+
+The [partition audit](../experiments/evidence-partitions/README.md) records
+the initial Click archive as development evidence and the prospective attrs
+run as archived transfer evidence. Reserve sealed qualification for an
+independently curated, verifier-controlled cohort. Keep operational evidence
+separate. A material configuration change requires new sealed qualification.
+Use the audit's per-configuration counts alongside the exact evidence basis
+cited by an advisory Decision.
