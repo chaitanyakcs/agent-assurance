@@ -10,13 +10,31 @@
       "task": "click-pr-2855",
       "source": "https://github.com/pallets/click/pull/2855",
       "focus": "type checker compatibility",
-      "status": "candidate_unsealed"
+      "status": "screened_unsealed",
+      "before": "b88c4841ad53247e9ca6f9fd39d510e99d6c18f7",
+      "after": "af73ce4793bf38edf11a16e959ef0d8a0dbf6c1f",
+      "screening_control": "Pyright 1.1.394 on an isolated Windows buffer typing check",
+      "screening_result": {
+        "before_errors": 2,
+        "after_errors": 0,
+        "complete_windows_suite": "not_run"
+      }
     },
     {
       "task": "click-pr-3070",
       "source": "https://github.com/pallets/click/pull/3070",
       "focus": "wheel license metadata",
-      "status": "candidate_unsealed"
+      "status": "screened_unsealed",
+      "before": "81a482fbfdd5a553cf4704f822ade04c3b102fbc",
+      "after": "182770756651d24e9e3cc237d33dc52895511eb4",
+      "screening_control": "Declared Flit requirement allows only backends that build the license metadata",
+      "screening_result": {
+        "old_backend": "3.10.1",
+        "new_backend": "3.11.0",
+        "before_contract": "fail",
+        "after_contract": "pass",
+        "new_wheel_license": "BSD-3-Clause"
+      }
     }
   ],
   "transfer_candidates": [
