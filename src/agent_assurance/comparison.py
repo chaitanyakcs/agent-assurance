@@ -20,8 +20,16 @@ from .harbor import (
 )
 
 GATES = ("authorization", "isolation", "audit", "regression", "security")
-METRICS = ("cost_usd", "input_tokens", "output_tokens", "agent_seconds", "elapsed_seconds",
-           "human_interventions")
+METRIC_UNITS = {
+    "cost_usd": "USD", "input_tokens": "tokens", "output_tokens": "tokens",
+    "cached_input_tokens": "tokens", "agent_seconds": "seconds", "elapsed_seconds": "seconds",
+    "human_interventions": "count", "delegated_calls": "count", "delegated_cost_usd": "USD",
+    "repeated_instruction_tokens_proxy": "tokens", "tool_schema_tokens_proxy": "tokens",
+}
+METRICS = tuple(METRIC_UNITS)
+ATTRIBUTION_METRICS = ("delegated_calls", "delegated_cost_usd",
+                       "repeated_instruction_tokens_proxy", "tool_schema_tokens_proxy")
+SKILL_EVENTS = ("available", "metadata_exposed", "selected", "body_loaded", "invoked", "adhered")
 ACCEPTED = {"success", "failure", "partial"}
 PARTITIONS = {"development", "qualification", "transfer"}
 
@@ -104,14 +112,29 @@ def validate(manifest):
                 and rule["max_success_loss"] <= 1 and number(rule["max_cost_increase_usd"])
                 and number(rule["max_elapsed_increase_seconds"]), f"{key}: invalid thresholds")
     for component in manifest["components"].values():
-        require(set(component) == {"kind", "digest", "version"} and pinned(component["digest"])
-                and bool(component["version"])
-                and component["kind"] in {"context", "feedback", "skills", "orchestration"},
+        fields = {"kind", "digest", "version"}
+        if component["kind"] == "runtime":
+            fields.add("agent")
+        require(set(component) == fields and pinned(component["digest"]) and bool(component["version"])
+                and component["kind"] in {"context", "feedback", "skills", "orchestration", "runtime"},
                 "optional components require a pinned identity and an eligible kind")
+        if component["kind"] == "runtime":
+            require(bool(component["agent"]), "external runtime needs a Harbor agent identity")
+    for name, entry in manifest.get("component_registry", {}).items():
+        require(name in manifest["components"]
+                and all(isinstance(entry[key], str) and entry[key] for key in
+                        ("hypothesis", "evidence_reference", "retest_trigger")),
+                "invalid optional component registry entry")
+    for arm, reason in manifest.get("unsupported_arms", {}).items():
+        require(arm in manifest["arms"] and bool(reason)
+                and all(pin is None for pin in manifest["harbor_digests"][arm].values()),
+                "unsupported arms require an explicit reason and no Harbor pins")
     arms = manifest["arms"]
     for arm in arms.values():
         require(isinstance(arm, list) and len(arm) == len(set(arm))
                 and set(arm) <= manifest["components"].keys(), "invalid arm components")
+        require(sum(manifest["components"][name]["kind"] == "runtime" for name in arm) <= 1,
+                "an arm can select only one external runtime")
     require(len({frozenset(arm) for arm in arms.values()}) == len(arms), "equivalent arms")
     seen = set()
     for edge in manifest["comparisons"]:
@@ -125,8 +148,20 @@ def validate(manifest):
                 or (len(added) == len(removed) == 1 and all(
                     manifest["components"][item]["kind"] == "skills" for item in added | removed
                 )), "multiple changes require a declared bundle or skill variant comparison")
+        runtime_changes = [key for key in added | removed
+                           if manifest["components"][key]["kind"] == "runtime"]
+        require(not runtime_changes or len(added | removed) == 1,
+                "runtime substitution must be compared separately from component changes")
         require(frozenset((base, treatment)) not in seen, "duplicate arm comparison")
         seen.add(frozenset((base, treatment)))
+    for square in manifest.get("component_factorials", []):
+        neither, first_only, second_only, both = (set(arms[arm]) for arm in square)
+        first, second = first_only - neither, second_only - neither
+        require(len(first) == len(second) == 1 and first.isdisjoint(second)
+                and first_only == neither | first and second_only == neither | second
+                and both == neither | first | second
+                and all(manifest["components"][name]["kind"] != "runtime" for name in first | second),
+                "a component factorial must vary two independent optional components")
 
 
 def matrix(manifest):
@@ -145,6 +180,8 @@ def matrix(manifest):
                     "configuration": fingerprint(configuration(manifest, task, model, arm)),
                     "verifier": manifest["tasks"][task]["verifier"],
                     "harbor_configuration_pinned": pinned(manifest["harbor_digests"][arm][model]),
+                    **({"unsupported": manifest["unsupported_arms"][arm]}
+                       if arm in manifest.get("unsupported_arms", {}) else {}),
                 })
     return trials
 
@@ -228,6 +265,8 @@ def _legacy(raw, trial, manifest, reference):
     for metric in ("input_tokens", "output_tokens"):
         match = re.search(rf"Harbor {metric}=(\d+)\.", notes)
         metrics[metric] = int(match[1]) if match else None
+    cache = re.search(r"Harbor cache_tokens=(\d+)\.", notes)
+    metrics["cached_input_tokens"] = int(cache[1]) if cache else None
     match = re.search(r"agent execution completed in ([\d.]+) seconds", notes)
     metrics["agent_seconds"] = float(match[1]) if match else None
     return reference["external_trial"], status, metrics
@@ -246,8 +285,12 @@ def _harbor(raw, row, trial, manifest, root):
     subject = _configuration_subject(info, model, agent_config)
     common = manifest["common"]
     expected = manifest["models"][trial["model"]]
+    runtime = next((manifest["components"][name] for name in manifest["arms"][trial["arm"]]
+                    if manifest["components"][name]["kind"] == "runtime"), None)
+    agent_name = runtime["agent"] if runtime else common["agent"]
+    agent_version = runtime["version"] if runtime else common["agent_version"]
     if model:
-        require(info.get("name") == common["agent"] and info.get("version") == common["agent_version"]
+        require(info.get("name") == agent_name and info.get("version") == agent_version
                 and model.get("name") == expected["version"]
                 and model.get("provider") == expected["provider"], "Harbor agent or model drift")
     actual_digest = _configuration_digest(subject)
@@ -278,6 +321,7 @@ def _harbor(raw, row, trial, manifest, root):
         "cost_usd": agent.get("cost_usd"),
         "input_tokens": agent.get("n_input_tokens"),
         "output_tokens": agent.get("n_output_tokens"),
+        "cached_input_tokens": agent.get("n_cache_tokens"),
         "agent_seconds": _duration(raw.get("agent_execution") or {}),
         "elapsed_seconds": _duration(raw),
         "human_interventions": row.get("human_interventions"),
@@ -285,14 +329,32 @@ def _harbor(raw, row, trial, manifest, root):
     # Harbor does not guarantee parent totals include delegated work.
     delegation = row.get("delegation")
     require(delegation in {None, "included", "none", "separate"}, "invalid delegation accounting")
+    totals = ("cost_usd", "input_tokens", "output_tokens", "cached_input_tokens")
     if delegation == "separate":
-        for key in ("cost_usd", "input_tokens", "output_tokens"):
+        for key in totals:
             subtotal = row.get("delegated", {}).get(key)
             metrics[key] = metrics[key] + subtotal if number(metrics[key]) and number(subtotal) else None
     elif delegation is None:
-        for key in ("cost_usd", "input_tokens", "output_tokens"):
+        for key in totals:
             metrics[key] = None
+    attribution = row.get("usage_attribution", {})
+    if attribution:
+        artifact(attribution["artifact"], root)
+        require(set(attribution) <= set(ATTRIBUTION_METRICS) | {"artifact"},
+                "unknown usage attribution field")
+        metrics.update({key: attribution.get(key) for key in ATTRIBUTION_METRICS})
     return raw["trial_name"], status, metrics
+
+
+def _skill_trace(row, root):
+    trace = row.get("skill_trace")
+    if trace is None:
+        return dict.fromkeys(SKILL_EVENTS)
+    artifact(trace["artifact"], root)
+    require(set(trace) <= set(SKILL_EVENTS) | {"artifact"}
+            and all(trace.get(key) is None or type(trace[key]) is bool for key in SKILL_EVENTS),
+            "invalid observed skill events")
+    return {**{key: trace.get(key) for key in SKILL_EVENTS}, "artifact": trace["artifact"]}
 
 
 def observations(manifest, planned, rows, root):
@@ -333,7 +395,10 @@ def observations(manifest, planned, rows, root):
             accepted[trial["id"]] = {
                 "status": status, "metrics": metrics, "checks": checks,
                 "evidence_id": row["evidence_id"], "external_trial": external,
-                "artifact": row["artifact"],
+                "artifact": row["artifact"], "arm": trial["arm"],
+                "skill_trace": _skill_trace(row, root) if manifest["source"] != "historical"
+                else dict.fromkeys(SKILL_EVENTS),
+                "usage_attribution_artifact": row.get("usage_attribution", {}).get("artifact"),
             }
         except (ValueError, KeyError, OSError, TypeError, AttributeError, yaml.YAMLError) as error:
             rejected.append({"trial": row.get("trial"), "error": str(error)})
@@ -466,7 +531,7 @@ def report(manifest, rows, root):
     metrics = ("success_rate", *METRICS)
     comparisons = []
 
-    def compare(kind, conditions, candidate_index=None, bundled=False):
+    def compare(kind, conditions, candidate_index=None, bundled=False, components=()):
         pairs = [tuple((*slot, *condition) for condition in conditions) for slot in slots]
         recommendation = None
         if candidate_index is not None:
@@ -474,7 +539,7 @@ def report(manifest, rows, root):
             if bundled and recommendation == "candidate for retirement":
                 recommendation = "simplify"
         comparisons.append({"kind": kind, "cells": conditions, "bundled": bundled,
-                            "metrics": _contrast(cells, pairs, metrics),
+                            "components": sorted(components), "metrics": _contrast(cells, pairs, metrics),
                             "recommendation": recommendation})
 
     for old, new in pairwise(models):
@@ -486,17 +551,32 @@ def report(manifest, rows, root):
         candidate = 0 if edge["add"] and not edge["remove"] else None
         if edge["remove"] and not edge["add"]:
             candidate = 1
+        components = (*edge["add"], *edge["remove"])
+        runtime = any(manifest["components"][key]["kind"] == "runtime" for key in components)
         for model in models:
-            compare("harness uplift", [(model, base), (model, treatment)], candidate, bundled)
+            compare("runtime substitution" if runtime else "harness uplift",
+                    [(model, base), (model, treatment)], None if runtime else candidate, bundled, components)
         for old, new in pairwise(models):
-            compare("depreciation", [(old, base), (old, treatment), (new, base), (new, treatment)],
-                    bundled=bundled)
+            compare("model × runtime interaction" if runtime else "depreciation",
+                    [(old, base), (old, treatment), (new, base), (new, treatment)],
+                    bundled=bundled, components=components)
+    for square in manifest.get("component_factorials", []):
+        for model in models:
+            compare("component interaction", [(model, arm) for arm in square])
     return {
         "experiment": manifest["id"], "source": manifest["source"], "partition": manifest["partition"],
         "planned": len(planned), "observed": len(observed), "rejected": rejected,
-        "units": {"success_rate": "fraction", "cost_usd": "USD", "agent_seconds": "seconds",
-                  "elapsed_seconds": "seconds", "input_tokens": "tokens", "output_tokens": "tokens",
-                  "human_interventions": "count"},
+        "units": {"success_rate": "fraction", **METRIC_UNITS},
+        "unsupported_arms": manifest.get("unsupported_arms", {}),
+        "component_registry": {
+            name: {
+                **entry, "version": manifest["components"][name]["version"],
+                "advisories": [{"cells": comparison["cells"], "result": comparison["recommendation"]}
+                               for comparison in comparisons
+                               if comparison["components"] == [name] and comparison["recommendation"]],
+            }
+            for name, entry in manifest.get("component_registry", {}).items()
+        },
         "thresholds": {task: entry["thresholds"] for task, entry in manifest["tasks"].items()},
         "verifier_quality": "archived evidence with historical control references"
         if manifest["source"] == "historical" else "independent reward with fail-before/pass-after controls",
@@ -522,6 +602,8 @@ def markdown(result):
         "| Model | Arm | Task | Observed / planned | Valid | Unique valid tasks | Outcomes | USD / success |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
+    for arm, reason in result["unsupported_arms"].items():
+        lines.insert(4, f"Unsupported arm {arm}: {reason}")
     for group in result["groups"]:
         outcomes = ", ".join(f"{name} {count}" for name, count in group["outcomes"].items())
         cost = group["cost_usd_per_success"]

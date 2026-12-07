@@ -219,3 +219,59 @@ def test_synthetic_longitudinal_signs():
     assert uplift == pytest.approx(fixture["expected_harness_uplift"])
     assert depreciation == pytest.approx(fixture["expected_depreciation"])
     assert fingerprint({"a": 1, "b": 2}) == fingerprint({"b": 2, "a": 1})
+
+
+def test_complete_and_incomplete_four_cell_interaction(cohort, tmp_path):
+    manifest, rows, raw, artifact = cohort
+    row = next(row for row in rows if row["external_trial"] == "gpt-5.5-H0")
+    failure = raw[row["external_trial"]]
+    failure["verifier_result"]["rewards"]["reward"] = 0
+    row["artifact"] = artifact(row["external_trial"], failure)
+    complete = report(manifest, rows, tmp_path)["comparisons"][-1]["metrics"]["success_rate"]
+    incomplete = report(manifest, [other for other in rows if other is not row],
+                        tmp_path)["comparisons"][-1]["metrics"]["success_rate"]
+    assert complete["effect"] == -1 and complete["unique_tasks"] == 1
+    assert incomplete["effect"] is None and incomplete["paired_repetitions"] == 0
+
+
+@pytest.mark.parametrize("field", ["agent_version", "budgets"])
+def test_rejects_incompatible_runtime_conditions(cohort, tmp_path, field):
+    manifest, rows, _, _ = cohort
+    rows[0]["observed"]["common"] = {**manifest["common"], field: "different"}
+    assert report(manifest, rows, tmp_path)["rejected"][0]["error"].endswith("drifted")
+
+
+def test_usage_attribution_and_skill_assignment_remain_separate(cohort, tmp_path):
+    manifest, rows, raw, artifact = cohort
+    row = rows[0]
+    result = raw[row["external_trial"]]
+    result["agent_result"].update(n_input_tokens=100, n_cache_tokens=50)
+    row["artifact"] = artifact(row["external_trial"], result)
+    trace = artifact("trace", {"fixture": "observed test trace"})
+    row["skill_trace"] = {"artifact": trace, "available": True, "invoked": False}
+    row["usage_attribution"] = {
+        "artifact": trace, "repeated_instruction_tokens_proxy": 12, "delegated_calls": 0,
+    }
+    recorded = report(manifest, rows, tmp_path)["observations"][row["trial"]]
+    assert recorded["arm"] == "H0"
+    assert recorded["skill_trace"]["selected"] is None
+    assert recorded["skill_trace"]["invoked"] is False
+    assert recorded["metrics"]["cached_input_tokens"] == 50
+    assert recorded["metrics"]["repeated_instruction_tokens_proxy"] == 12
+    assert recorded["metrics"]["tool_schema_tokens_proxy"] is None
+    assert recorded["metrics"]["cost_usd"] == 0.5
+
+
+def test_followups_do_not_change_the_pilot():
+    pilot = load("pilot.json")
+    assert fingerprint(pilot) == "sha256:84a3ba1727fb7ee76534b1a3deec4ded9bee994708f4c933d98997577418c5d0"
+    external = load("external-runtime-followup.json")
+    dry = matrix(external)
+    assert all("unsupported" in row for row in dry if row["arm"] == "FREEHAND")
+    external_report = report(external, [], ROOT)
+    assert any(item["kind"] == "model × runtime interaction" for item in external_report["comparisons"])
+    assert all(item["recommendation"] is None for item in external_report["comparisons"])
+    factorial = load("skill-orchestration-followup.json")
+    factorial_report = report(factorial, [], ROOT)
+    assert sum(item["kind"] == "component interaction" for item in factorial_report["comparisons"]) == 2
+    assert factorial_report["component_registry"]["skills"]["advisories"]
