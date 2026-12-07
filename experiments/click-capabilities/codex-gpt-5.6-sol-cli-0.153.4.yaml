@@ -2,6 +2,7 @@ apiVersion: assurance.agent/v0
 kind: Capability
 metadata:
   id: capability-click-bugfix-codex-0-153-4-gpt-5-6-sol
+  supersedes_digest: sha256:aa0e1a190a542868a8e723ae842e6869fb955eaae4bb207afe709c0e7411e854
 subject:
   provider: openai
   agent: codex

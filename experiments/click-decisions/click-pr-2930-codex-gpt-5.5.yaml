@@ -12,6 +12,7 @@ capability:
   match_status: matched
   qualification_status: insufficient_evidence
   ref: capability-click-bugfix-codex-0-152-1-default
+  ref_digest: sha256:7838c5b150192fd77b0e644bf510f21249c367e0e16bf03edbcd1298832b741a
   required: L1
   demonstrated: L0
   confidence: low

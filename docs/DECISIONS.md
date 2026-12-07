@@ -205,3 +205,35 @@ These four records have explicit matching status. Permissions are unchanged.
 A missing `match_status` leaves the scope match unspecified. Migrate a legacy
 record only when its contemporaneous basis establishes the match and validity.
 These fields describe the Decision-time assessment and do not determine permissions.
+
+---
+
+## D-014 — Pin the Capability version used by a Decision
+
+**Status:** Accepted.
+
+A Decision can pin a Capability by pairing `capability.ref` with
+`capability.ref_digest`. The digest is SHA-256 over the full parsed v0
+Capability serialized as compact UTF-8 JSON with sorted object keys.
+JSON array order remains part of the content. Store the exact Capability
+snapshot, including its explicit `evaluation.evidence_refs`, in the record
+collection. Warehouse layout and source-control history are irrelevant to
+lookup. A newer Capability with the same ID can declare
+`metadata.supersedes_digest` to identify its predecessor.
+
+To create a pin, use `aa capability-digest CAPABILITY.yaml`. To audit it, use
+`aa decision-basis DECISION_ID --records RECORD_DIRECTORY` or pass a Decision
+file path. The audit resolves only an exact ID-and-digest match and checks
+the Decision's configuration digest and qualification fields against it.
+The report lists the exact Evidence IDs and any linked successor digests in
+the supplied collection. Additional same-ID digests without a successor
+chain are reported separately because their order is unknown.
+
+**Migration:** Preserve unpinned Decisions and mark their basis as unpinned
+during lookup. Pin a historical Decision only when the original Capability
+and evidence support set can be recovered. The audited committed records
+include the example, the corrected Click #2930 basis already recorded in the
+replay corpus, and the original Click #2935 six-trial Capability recovered
+from `9190598` and stored as a standalone snapshot. The seven-trial Capability
+links to that snapshot. The attrs Decision had no matching Capability and
+therefore has no pin. No permission or qualification is recomputed.

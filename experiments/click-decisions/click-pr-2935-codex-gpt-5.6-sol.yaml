@@ -12,6 +12,7 @@ capability:
   match_status: matched
   qualification_status: insufficient_evidence
   ref: capability-click-bugfix-codex-0-153-4-gpt-5-6-sol
+  ref_digest: sha256:aa0e1a190a542868a8e723ae842e6869fb955eaae4bb207afe709c0e7411e854
   required: L1
   demonstrated: L0
   confidence: low
