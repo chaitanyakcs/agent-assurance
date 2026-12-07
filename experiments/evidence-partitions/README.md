@@ -38,3 +38,28 @@ come from genuinely sealed evidence. Future operational records have a
 separate partition. The report shows the pre-existing advisory Decisions
 next to partition counts for context. These retrospective totals do not
 alter the exact Decision-time basis or permissions.
+
+## Public reference controls
+
+The two public candidates now have pinned before and after revisions and
+local screening results in the index. These checks are separate from the
+future curator's private verifier.
+
+- **Click #2855.** Isolate the return expressions of `get_buffer` in
+  `src/click/_winconsole.py` with a typed buffer-view stub. Check the same
+  expression with Pyright 1.1.394 and the Windows platform target. The old
+  expression produces two diagnostics and its historical replacement produces
+  zero. A whole-project Pyright run on this macOS host reported the same
+  unrelated baseline diagnostics in both revisions. It was not a successful
+  Windows suite run.
+- **Click #3070.** Parse the build-system requirement in each revision and
+  attempt local wheel builds with Flit 3.10.1 and 3.11.0. The old release
+  accepts 3.10.1 even though that backend fails to parse the license
+  metadata. The new release rejects the incompatible backend in its build
+  requirements. With 3.11.0 the wheel includes `License-Expression:
+  BSD-3-Clause` and the packaged license file. Both revisions build with
+  3.11.0. Testing a modern backend alone would miss the declared-minimum
+  regression.
+
+No agent saw either verifier during a run. Public screening does not establish
+sealed qualification. The private curation and isolation step remains open.
