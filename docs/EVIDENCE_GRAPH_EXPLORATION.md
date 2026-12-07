@@ -174,3 +174,23 @@ experiment. If it reproduces the query failures, the smallest likely change is
 stable Capability and Decision identities plus explicit support/reliance
 references, accompanied by externally digestible configuration and verifier
 manifests. That is a hypothesis to test, not a v0 schema commitment.
+
+## Follow-up from Stage 1
+
+The [controlled configuration-drift experiment](CONFIGURATION_DRIFT_EXPERIMENT.md)
+supersedes the candidate protocol above. It uses the model-only September
+comparison and excludes Click #3152 because its no-op control passed. The
+archived cohort can now distinguish direct evidence by exact configuration
+and trace a verifier quarantine through support sets to the cited Decision.
+
+The experiment used [explicit matching](DECISIONS.md#d-013--record-capability-matching-at-decision-time),
+[immutable Capability references](DECISIONS.md#d-014--pin-the-capability-version-used-by-a-decision)
+and an external comparison manifest. The Stage 0 query results above describe
+the records available at the time. Newer cohorts can answer more of those
+queries when their manifests and snapshots are present.
+
+Exact verifier and environment provenance remains unavailable for some
+legacy records. The next evidence boundary is runner-side attestation that
+links the exact trial, verifier and execution environment. Existing
+provenance standards can carry those claims. The four assurance primitives
+and local records were sufficient for the archived drift case.
