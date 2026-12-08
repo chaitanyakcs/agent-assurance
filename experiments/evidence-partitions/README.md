@@ -63,3 +63,27 @@ future curator's private verifier.
 
 No agent saw either verifier during a run. Public screening does not establish
 sealed qualification. The private curation and isolation step remains open.
+
+## Private curator handoff
+
+Keep the candidate package and the handoff in access-controlled storage.
+From the repository root, run the preflight on the curator's Harbor package.
+
+```sh
+python experiments/evidence-partitions/prepare_qualification.py \
+  "$PRIVATE_PACKAGE" --after "$AFTER_COMMIT" > "$PRIVATE_HANDOFF"
+```
+
+The package must contain `task.toml`, `instruction.md`, `environment/`,
+`tests/` and `solution/`. Task metadata records the private task ID,
+repository and before revision. The handoff pins both revisions, the
+evidence index, and the instruction, environment, verifier, solution and
+package bytes. It excludes paths on the curator's machine and file contents.
+Known task IDs and publicly screened revisions are rejected.
+
+Review the candidate's upstream exposure and package build context
+independently. Before release, the curator must demonstrate that the no-op
+fails and the oracle passes on the pinned package, confirm that verifier and
+solution assets are isolated from the agent, and retain the acceptance
+artifacts. The preflight always emits a pending handoff. The archive's
+qualification audit still requires a separate independently curated seal.

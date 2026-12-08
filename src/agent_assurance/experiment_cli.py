@@ -6,6 +6,7 @@ from pathlib import Path
 import typer
 
 from .comparison import fingerprint, markdown, matrix, report, verify_packages
+from .harbor_plan import plan
 
 app = typer.Typer(no_args_is_help=True, help="Plan and compare offline Harbor experiments.")
 
@@ -42,6 +43,12 @@ def validate_manifest(manifest: Path, root: Path = Path(".")):
 def dry_run(manifest: Path):
     """Print trial IDs and fingerprints without running Harbor."""
     _run(lambda: _emit(matrix(_load(manifest))))
+
+
+@app.command("harbor-plan")
+def harbor_plan(manifest: Path, root: Path = Path(".")):
+    """Print frozen Click pilot job inputs and execution prerequisites."""
+    _run(lambda: _emit(plan(_load(manifest), root)))
 
 
 @app.command("compare")
