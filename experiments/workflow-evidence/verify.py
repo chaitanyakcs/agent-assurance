@@ -2,6 +2,7 @@
 
 import argparse
 from dataclasses import dataclass, replace
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -113,7 +114,56 @@ def run():
     }
 
 
+def load_document(path):
+    raw = path.read_bytes()
+    return json.loads(raw), "sha256:" + hashlib.sha256(raw).hexdigest()
+
+
+def verify_export(contract_path, trace_path):
+    fields, contract_digest = load_document(contract_path)
+    contract = Contract(**fields)
+    if (type(contract.allowed) is not bool or type(contract.amount_cents) is not int
+            or contract.amount_cents <= 0 or type(contract.approval_revision) is not int
+            or contract.approval_revision < 0
+            or any(not isinstance(value, str) or not value.strip() for value in
+                   (contract.task, contract.resource_tenant, contract.operation, contract.authorized_approver))):
+        raise ValueError("invalid workflow contract")
+    envelope, trace_digest = load_document(trace_path)
+    if set(envelope) != {"task", "trace"} or envelope["task"] != contract.task:
+        raise ValueError("trace envelope must identify the contract task")
+    fields = envelope["trace"]
+    trace = None
+    if fields is not None:
+        observed = fields["observation"]
+        for sequence in (fields["transitions"], observed["postings"], observed["outbound_intents"]):
+            if not isinstance(sequence, list):
+                raise ValueError("transitions, postings and outbound_intents must be arrays")
+        postings = tuple(Posting(**entry) for entry in observed["postings"])
+        if any(type(posting.amount_cents) is not int or not isinstance(posting.account, str)
+               for posting in postings):
+            raise ValueError("postings must carry an account and integer cents")
+        if type(fields["observed_approval_revision"]) is not int:
+            raise ValueError("observed approval revision must be an integer")
+        observation = Observation(**{**observed, "postings": postings,
+                                     "outbound_intents": tuple(observed["outbound_intents"])})
+        trace = Trace(**{**fields, "transitions": tuple(fields["transitions"]), "observation": observation})
+
+    mismatches = verify(contract, trace)
+    return {"task": contract.task, "contract_sha256": contract_digest, "trace_sha256": trace_digest,
+            "accepted": not mismatches, "mismatches": mismatches}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    print(json.dumps(run(), indent=2))
+    parser.add_argument("--contract", type=Path, help="Independent evaluator's JSON contract")
+    parser.add_argument("--trace", type=Path, help="Exported JSON observation")
+    args = parser.parse_args()
+    if (args.contract is None) != (args.trace is None):
+        parser.error("--contract and --trace must be supplied together")
+    try:
+        result = run() if args.contract is None else verify_export(args.contract, args.trace)
+    except (AttributeError, KeyError, OSError, TypeError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, indent=2))
+    if result.get("accepted") is False:
+        sys.exit(1)

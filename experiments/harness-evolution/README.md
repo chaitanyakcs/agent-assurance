@@ -18,6 +18,7 @@ pip install -e '.[dev]'
 E=experiments/harness-evolution
 aa experiment validate "$E/pilot.json"
 aa experiment matrix "$E/pilot.json" > /tmp/aa-pilot-matrix.json
+aa experiment harbor-plan "$E/pilot.json" > /tmp/aa-harbor-plan.json
 aa experiment compare "$E/pilot.json" "$E/empty-evidence.json" --markdown
 aa experiment compare "$E/historical.json" "$E/historical-evidence.json" --markdown
 python -m pytest -q
@@ -34,6 +35,24 @@ and legacy identities, provides descriptive development comparisons, and
 withholds recommendations. The synthetic fixture demonstrates +18, +8, −2
 and −5 percentage points of harness uplift, with depreciation of −10, −10
 and −3 percentage points between adjacent generations.
+
+## Harbor job inputs
+
+The planner checks the frozen manifest, task packages, and intervention bytes.
+It emits ordered, single-attempt job inputs for the 54 H0/H1/H2 slots. Each
+input uses the original task and the pinned Codex settings. Harbor 0.22.0
+appends the H1/H2 text through `extra_instructions`, outside the pinned task
+package. H4 slots retain their trial IDs and list the unsupported components.
+The handoff also carries the frozen permissions, ceilings and governance
+requirements. [Harbor 0.22.0 job configuration](https://github.com/harbor-framework/harbor/blob/v0.22.0/src/harbor/models/job/config.py)
+
+The output is a planning envelope. To prepare a future live job, take one
+slot's `harbor_job_inputs`, set the verified environment in that job, and
+freeze the effective execution settings and configuration digests. The
+existing packages declare public networking. Verify egress enforcement
+outside the task package and retain independent acceptance controls before
+dispatch. The plan does not change the frozen pilot or claim native model
+availability, spending enforcement, or delivered runtime instructions.
 
 ## Manifests and evidence
 
@@ -107,9 +126,8 @@ declare a public-network baseline. Resolve isolation and egress enforcement,
 record immutable environment identities, verify executable and model
 availability, and freeze actual settings and Harbor digests before accepting
 live evidence. The null per-cell Harbor digests in the dry-run manifest mark
-this preparation pending. Confirm that the selected native integration can
-inject H1/H2 without changing the pinned task or exposing the acceptance
-assets. H4 additionally needs verified native skill invocation, delegated
+this preparation pending. Confirm that Harbor delivers the planned H1/H2 text without changing
+the pinned task or exposing the acceptance assets. H4 additionally needs verified native skill invocation, delegated
 review, and aggregate resource accounting. The repository provides the
 experiment descriptions. Native delivery and delegated execution remain
 unverified.

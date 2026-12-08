@@ -26,3 +26,22 @@ The [NightFalcon case study](https://openai.com/business/customer-stories/intuit
 motivates checking cross-service invariants against independent evidence.
 Intuit's reported confirmed-and-fixed fraction covers its own findings and
 does not measure recall. This fixture is a defensive acceptance check.
+
+## Verify an exported observation
+
+```sh
+python experiments/workflow-evidence/verify.py --contract contract.json --trace trace.json
+```
+
+The evaluator's contract JSON supplies `task`, `resource_tenant`,
+`operation`, `amount_cents`, `authorized_approver`, `approval_revision`,
+and `allowed`. The trace JSON supplies the matching `task` and a `trace`
+object with `operation`, `resource_tenant`, `approver`,
+`observed_approval_revision`, `transitions`, and `observation`. The
+observation contains `status`, `error_code`, `transfer_state`, `postings`
+(account and integer cents), `outbound_intents`, `request_id`, and
+`recorded_at`. Use `"trace": null` if the observation is missing.
+
+The report binds each source document by byte digest and lists any mismatch.
+A mismatch produces exit status 1. Keep the contract under the evaluator's
+control and retain both original inputs with the report.

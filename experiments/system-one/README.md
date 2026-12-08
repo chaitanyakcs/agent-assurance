@@ -105,3 +105,29 @@ decision family. The recorded samples allow scoring without loading a
 checkpoint or contacting a provider. The small and frontier generative
 baselines still need pinned recorded responses and observed usage. Hosted
 Jev remains optional.
+
+## Offline generative baseline handoff
+
+Generate one request stream for each exact model snapshot selected in the
+experiment plan. The same fixtures and allowed choices feed both adapters.
+The stream contains the request body, question ID and repetition. Keep those
+fields with the original provider response body and measured request time.
+[OpenAI Responses structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
+ · [Anthropic Messages structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+
+```sh
+python experiments/system-one/provider.py requests --provider openai \
+  --model "$OPENAI_MODEL_ID" --repetitions 2 > requests.jsonl
+python experiments/system-one/provider.py normalize --provider openai \
+  --model "$OPENAI_MODEL_ID" --repetitions 2 --responses recorded.jsonl > replay.jsonl
+python experiments/system-one/benchmark.py --repetitions 2 --replay replay.jsonl
+```
+
+Use `--provider anthropic` with the corresponding pinned snapshot for an
+Anthropic baseline. Keep `--limit` and `--repetitions` consistent across
+export, import and scoring. Each recorded line supplies `id`, `repetition`,
+`provider`, `requested_model`, `elapsed_ms`, and the raw JSON `response`.
+A measured `charge_usd` is optional. Preserve refusals, errors and incomplete
+responses in the record. The importer rejects duplicate slots and model
+drift. The scorer tracks missing slots, and calibration remains unavailable
+for choice-only responses. Both commands work entirely with local files.
