@@ -87,3 +87,11 @@ fails and the oracle passes on the pinned package, confirm that verifier and
 solution assets are isolated from the agent, and retain the acceptance
 artifacts. The preflight always emits a pending handoff. The archive's
 qualification audit still requires a separate independently curated seal.
+
+## Process requirements
+
+For tasks covered by a process contract, the audit checks independent
+receipts, reports process adherence separately from artifact outcome, and
+excludes qualification evidence when mandatory checks are unresolved. See
+the [process adherence pilot](../process-adherence/README.md) for the
+additional seal fields and deterministic fixture commands.
