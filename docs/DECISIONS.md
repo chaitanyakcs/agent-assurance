@@ -257,3 +257,15 @@ the four v0 primitives.
 [SoL-Pi](https://arxiv.org/abs/2609.20519) motivated this experimental split.
 These papers are research context. The rules and current candidate status
 are recorded in the [partition audit](../experiments/evidence-partitions/README.md).
+
+## D-016 — Assess process evidence alongside artifact correctness
+
+**Status:** Accepted for the local process-adherence pilot.
+
+Keep process requirement definitions and trusted runner receipts in the
+evaluator's evidence index. Pin those inputs in the qualification seal when
+a task has a process contract. A failed or unknown mandatory check blocks
+qualification support independently of the artifact result. Advisory checks
+remain visible. Non-applicable checks are outside the adherence denominator.
+The partition audit retains exact-configuration lineage and the four v0
+schemas. See the [process adherence pilot](../experiments/process-adherence/README.md).

@@ -7,6 +7,7 @@ from pathlib import Path
 import yaml
 
 from agent_assurance.comparison import artifact, fingerprint, require
+from agent_assurance.process_adherence import assess_process
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = Path(__file__).with_name("index.json")
@@ -34,6 +35,11 @@ def audit(index, root):
         seen_ids.add(identifier)
         seen_digests.add(reference["sha256"])
 
+        contract = index.get("process_contracts", {}).get(row["task"])
+        receipt = row.get("process_receipt")
+        require(receipt is None or contract is not None, "process receipt requires a task contract")
+        process = assess_process(contract, receipt, reference, document, root) if contract is not None else None
+
         if partition == "qualification":
             require(row["task"] not in contaminated | development, "qualification task leakage")
             seal = index.get("qualification_seals", {}).get(row["task"])
@@ -43,6 +49,9 @@ def audit(index, root):
                     and plan["no_op_failed"] is True and plan["oracle_passed"] is True
                     and plan["independently_curated"] is True,
                     "qualification release does not match independent controls")
+            require(plan.get("process_contract_sha256") == (contract["sha256"] if contract is not None else None)
+                    and plan.get("process_receipt_sha256") == (receipt["sha256"] if receipt is not None else None),
+                    "qualification release does not match sealed process inputs")
         subject = document["executor"]
         configuration = subject.get("configuration_digest")
         bucket = configuration or f"unresolved:{identifier}"
@@ -53,6 +62,12 @@ def audit(index, root):
         })[partition]
         outcome = document["outcome"]["status"]
         excluded = quarantine.get(row["task"])
+        checks = [check["result"] for check in document["verification"] if check.get("independent") is True]
+        independently_passed = "pass" in checks
+        if process is not None:
+            independently_passed = independently_passed and "fail" not in checks
+            if partition == "qualification" and not process["process_gate_passed"]:
+                excluded = excluded or "mandatory process evidence did not pass"
         counters["attempted"] += 1
         if excluded:
             counters["excluded"] += 1
@@ -60,16 +75,16 @@ def audit(index, root):
             counters["abortions"] += 1
         elif outcome == "failure":
             counters["failures"] += 1
-        elif outcome == "success" and any(
-            check["result"] == "pass" and check.get("independent") is True
-            for check in document["verification"]
-        ):
+        elif outcome == "success" and independently_passed:
             counters["independently_verified_successes"] += 1
         entries.append({
             "id": identifier, "task": row["task"], "partition": partition,
             "configuration_digest": configuration, "outcome": outcome,
             "excluded_reason": excluded, "artifact": reference,
         })
+
+        if process is not None:
+            entries[-1]["process"] = process
 
     decisions = {}
     for entry in index["example_decisions"]:
